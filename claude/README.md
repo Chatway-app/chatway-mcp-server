@@ -27,6 +27,7 @@ Feature availability depends on your Chatway plan and the permissions granted to
   - `chatway-support-insights`: finds recurring issues, trends and knowledge gaps across conversations.
   - `chatway-support-triage`: reviews unresolved conversations and prioritizes urgent ones.
   - `chatway-install`: helps install the Chatway live chat widget on a website.
+  - `chatway-connect-channels`: helps connect WhatsApp Business, Messenger, Instagram and email to your Chatway inbox.
 
 ## Example prompts
 
