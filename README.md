@@ -78,7 +78,7 @@ automation, knowledge base, and mobile apps for iOS and Android.
 
 **Works with any client that supports remote MCP servers with OAuth**
 
-Grok, Devin, OpenCode, and others. See the
+Grok, Devin, OpenCode, [Docker MCP Toolkit](#docker-mcp-toolkit), and others. See the
 [step-by-step setup guides](https://developers.chatway.app/mcp/guides.mcp_connect_clients)
 for each client.
 
@@ -116,6 +116,7 @@ While the [Chatway MCP Server](https://mcp.chatway.app/mcp) gives AI agents acce
 | [**Support Insights**](skills/chatway-support-insights/SKILL.md) | Analyze support conversations, identify recurring customer issues, and discover opportunities to improve your knowledge base and support workflows. |
 | [**Install Chatway**](skills/chatway-install/SKILL.md) | Install Chatway live chat and AI chatbot on a website: detects the framework or platform (Next.js, React, Vue, Shopify, Wix, WordPress, Webflow and more), adds the script once, and verifies it. |
 | [**Real-time Events**](skills/chatway-real-time-events/SKILL.md) | Subscribe to Chatway MCP Events and handle new conversations, visitor messages, assignments, and resolutions as they happen. |
+| [**Connect Channels**](skills/chatway-connect-channels/SKILL.md) | Connect WhatsApp Business, Facebook Messenger, Instagram and email to your Chatway inbox: checks what's already connected, guides you through each channel's sign-in, and confirms it with a test message. |
 
 ### Install Chatway Agent Skills
 
@@ -149,6 +150,7 @@ Once installed, ask your AI agent:
 - "Summarize this customer's previous conversations and outstanding issues."
 - "Analyze this week's support conversations and identify the most common customer problems."
 - "Install Chatway live chat and AI chatbot on my website."
+- "Connect my WhatsApp Business number and Instagram account to Chatway."
 
 **Why use Chatway Agent Skills?**
 
@@ -210,6 +212,22 @@ details through MCP tools. See the [Real-time Events skill](skills/chatway-real-
 - "Summarize the conversation with jane@example.com and add a private note with next steps."
 - "Tag this visitor as `vip` and resolve the conversation."
 - "Install Chatway on this website."
+- "Which messaging channels are connected to my Chatway account?"
+
+## Connect WhatsApp, Messenger, Instagram and email with your agent
+
+Ask your agent to help connect messaging channels to your Chatway inbox with the
+[Connect Channels skill](skills/chatway-connect-channels/SKILL.md):
+
+```bash
+npx skills add Chatway-app/chatway-mcp-server --skill chatway-connect-channels
+```
+
+The agent checks which channels are already connected with `get-installation-status`, explains each
+channel's requirements, and tells you exactly what to click. You complete the Meta or Instagram
+sign-in, or set up email forwarding, yourself in the Chatway dashboard; the agent never needs your
+passwords. It then confirms the connection and helps you check it with a test message. See
+[Connect channels with AI agents](https://developers.chatway.app/mcp/guides.mcp_connect_channels).
 
 ## Install Chatway on your website with a coding agent
 
@@ -438,6 +456,19 @@ enter `Chatway` as the display name and `https://mcp.chatway.app/mcp` as the ser
 The connection is saved to your Replit account, so Replit Agent can use it in any app. Try:
 "Use Chatway to list my 5 most recent unresolved conversations." To react to new messages in an
 app you build on Replit, pair it with [Chatway webhooks](#real-time-events-with-webhooks).
+
+### Docker MCP Toolkit
+
+Chatway is available in the [Docker MCP Catalog](https://hub.docker.com/mcp). In Docker Desktop,
+open **MCP Toolkit → Catalog**, search for **Chatway** and add it. Then open its **OAuth** tab,
+click **Authorize** and sign in to Chatway. Connect your AI client under **MCP Toolkit → Clients**.
+
+From the command line:
+
+```bash
+docker mcp server enable chatway
+docker mcp oauth authorize chatway
+```
 
 ### Other clients
 
