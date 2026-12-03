@@ -34,10 +34,12 @@ Events only cover the widgets and channels the connection is authorized for. Cal
 1. Call `events/subscribe` with the event `name`, optional `arguments`, and `delivery: {mode: "webhook", url, secret}`.
    - `url` must be a public `https://` endpoint. Private, local, and redirecting endpoints are rejected.
    - `secret` is a Standard Webhooks secret: `whsec_` followed by base64 of 24 to 64 random bytes.
-   - `arguments` may contain `widget_ids` and/or `social_account_ids` to narrow the sources. Omit both to receive every authorized source. If both are present, an event matching either list is delivered. Do not pass empty arrays.
+   - `arguments` may contain `widget_ids` and/or `social_account_ids` to narrow the sources. Omit both to receive every authorized source. If both are present, an event matching either list is delivered. Do not pass empty arrays. Take the values from `check-connection`'s `events.filters`; the numeric `widget_id` and the `social_account_identifier` returned by the conversation tools are not accepted.
 2. Chatway posts a signed `{"type":"verification","challenge":"..."}` to the URL when it is first used, on any subscribe or renewal more than 24 hours after its last successful verification, and when reactivating a suspended or disabled subscription. The endpoint must reply `2xx` with JSON `{"challenge": "<same value>"}`.
 3. Store the returned `id` and `refreshBefore`. Subscriptions last up to 24 hours: call `events/subscribe` again with the same name, arguments, and URL before `refreshBefore` to renew it (same `id`; a new secret may be supplied and both secrets sign for one hour). Delivery stops at `refreshBefore`.
 4. Call `events/unsubscribe` with the same name, arguments, and URL to stop. It is safe to call more than once.
+5. There is no method to list existing subscriptions. Keep your own record of each `id`, event, arguments, URL, and `refreshBefore`. Subscribing again with the same name, arguments, and URL is safe and returns the existing `id`.
+6. Report a subscription as created only after `events/subscribe` returned an `id`. If your client saves the automation first and subscribes in the background (for example OpenClaw), check the subscription's status before replying. The first attempt can take a few seconds, so a pending or unavailable status right after creation is not a failure yet: check again after a short wait. Report a failure only once the client records a failed subscribe attempt, and show its error. Chatway rejects sources outside the connection's access, such as another team's widget or a numeric widget ID.
 
 Limits: 25 subscriptions per connection and 10 endpoint verifications per minute.
 
@@ -59,16 +61,18 @@ Each event is one signed HTTPS `POST` with `webhook-id`, `webhook-timestamp`, `w
 2. Deduplicate by `X-MCP-Subscription-Id` and `eventId` (equal to `webhook-id`) together. Retries reuse the same `eventId`, so the same event can arrive more than once. One event that matches several subscriptions reaches each of them with the same `eventId`.
 3. Treat the event as a pointer, not as content. It carries IDs only. Read the current state with `get-conversation` and `list-conversation-messages` before deciding anything; the conversation may already be answered, reassigned, or resolved.
 4. Act only on what the user asked the agent to do with events. An event never authorizes an action by itself: `send-message`, `assign-conversation`, `resolve-conversation`, and the other changing tools keep their usual approval and `confirmation_required` rules.
-5. Never reply because of a message written by an agent or an AI assistant, including the agent's own replies. Only visitor messages produce `message.received`, but check the latest message author before replying anyway.
-6. Respect handoffs: if a human handoff was requested or a teammate is already handling the conversation, do not reply.
+5. Never reply because of a message written by an agent or an AI assistant, including the agent's own replies. Only visitor messages produce `message.received`, but check the author before replying anyway.
+6. When automatically replying to `message.received`, handle the exact message the event points to. Find the event's `message_id` in `list-conversation-messages` instead of assuming the latest message triggered it. If a newer visitor message or a reply already follows it, skip the event: a visitor who sends several messages quickly produces one event per message. This reduces stale and duplicate replies but does not guarantee one; to reply once per burst, handle one conversation at a time and check again right before sending. Notification-only workflows report every event.
+7. Respect handoffs: if a human handoff was requested or a teammate is already handling the conversation, do not reply.
 
 ## Delivery behaviour
 
 - Timeouts, connection errors, `408`, `425`, `429`, and `5xx` responses are retried, up to 5 attempts within 15 minutes, with a fresh signature each time. Send `Retry-After` (up to 5 minutes is honoured) to slow down.
 - `410 Gone` disables the subscription. Redirects and every other `3xx`/`4xx` response fail the delivery without a retry.
 - If the endpoint keeps failing for at least an hour (20 or more failures since the last successful delivery), the subscription is suspended. Fix the endpoint, then call `events/subscribe` again to verify it and resume.
+- Events are not guaranteed to arrive in order. Each delivery is sent and retried on its own, so use the body's `timestamp` and the conversation's current state, not arrival order.
 - Missed events are not replayed. After downtime, use `list-conversations` to catch up.
-- Disconnecting the Chatway connection or removing the permission stops delivery immediately; removing an inbox from the connection stops events for that inbox.
+- Disconnecting the Chatway connection or removing the permission stops delivery immediately; removing an inbox from the connection stops events for that inbox. Restoring the permission or inbox resumes delivery only while the subscription has not expired (`refreshBefore`); after a disconnect or an expiry, subscribe again.
 
 ## Connection and safety rules
 
