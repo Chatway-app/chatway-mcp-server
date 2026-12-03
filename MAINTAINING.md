@@ -9,17 +9,17 @@ instructions, see the [README](README.md).
 server.json                          MCP Registry manifest
 gemini-extension.json                Gemini CLI extension manifest (must stay at the repo root)
 GEMINI.md                            Context loaded by Gemini CLI for the extension
-.cursor-plugin/plugin.json           Cursor plugin manifest (includes the MCP server)
-rules/chatway.md                     Cursor rule loaded by the plugin
-.grok-plugin/plugin.json             Grok Build plugin manifest
+.cursor-plugin/plugin.json           Grok Build desktop plugin manifest (formerly Cursor; includes the MCP server)
+rules/chatway.md                     Grok Build desktop rule loaded by the plugin
+.grok-plugin/plugin.json             Grok Build terminal plugin manifest
 .claude-plugin/plugin.json           Claude plugin manifest for installs from the repository root
-.mcp.json                            MCP server config loaded by the Grok Build plugin and root Claude installs
+.mcp.json                            MCP server config loaded by the Grok Build terminal plugin and root Claude installs
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 llms-install.md                      Setup guide for AI agents such as Cline
 openclaw/                            OpenClaw plugin published to ClawHub (own manifest, skills and dist)
 assets/                              Chatway logos used by listings
-.github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Cursor plugin on pull requests
+.github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Grok Build desktop plugin on pull requests
 .github/workflows/publish-mcp.yml    Publishes server.json to the MCP Registry on version tags
 ```
 
@@ -84,18 +84,18 @@ To test changes locally before merging:
 gemini extensions link .
 ```
 
-## Cursor plugin updates
+## Grok Build desktop plugin updates (formerly Cursor)
 
-The Cursor Marketplace is curated: the plugin is submitted once at
-[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and reviewed by Cursor.
+The Grok Build Marketplace is curated: the plugin is submitted once at
+[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and reviewed by Grok Build.
 Bump `version` in `.cursor-plugin/plugin.json` for user-visible changes and keep every path in
-the manifest relative. Cursor manages how listed plugins pick up new versions; check its plugin
+the manifest relative. Grok Build manages how listed plugins pick up new versions; check its plugin
 docs or the publisher dashboard after merging changes to `main`.
 
 To test locally, copy this folder (not a symlink) to `~/.cursor/plugins/local/chatway`, then run
-**Developer: Reload Window** in Cursor.
+**Developer: Reload Window** in Grok Build.
 
-## Grok Build plugin updates
+## Grok Build terminal plugin updates
 
 The [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) lists this repository
 as a remote source pinned to a commit SHA, so nothing is vendored there. The plugin is made of

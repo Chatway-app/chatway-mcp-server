@@ -12,7 +12,7 @@ knowledge base.
 ## Getting connected
 
 - If Chatway tools are missing or fail with an authentication error, call `check-connection` and
-  ask the user to sign in to the Chatway MCP server from Cursor's MCP settings.
+  ask the user to sign in to the Chatway MCP server from Grok Build's MCP settings.
 - Only Chatway workspace owners and admins can connect. Each connection only sees the widgets,
   channels, and permissions the user granted, so a missing tool usually means that permission was
   not granted.

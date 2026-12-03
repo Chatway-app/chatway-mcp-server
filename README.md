@@ -5,7 +5,7 @@
 <h1 align="center">Chatway MCP Server: Connect AI Agents to Customer Support</h1>
 
 <p align="center">
-  Let ChatGPT, Claude, Gemini, Cursor, and other AI agents read and manage your
+  Let ChatGPT, Claude, Gemini, Grok Build, and other AI agents read and manage your
   <a href="https://chatway.app">Chatway</a> live chat conversations, support tickets, and contacts.
 </p>
 
@@ -69,11 +69,10 @@ automation, knowledge base, and mobile apps for iOS and Android.
 | Codex | [Install the official plugin](#codex) |
 | Claude | [Connect Claude](#claude) |
 | Gemini CLI | [Install the extension](#gemini-cli) |
-| Cursor | [Install the plugin](#cursor) |
+| Grok Build | [Install the plugin](#grok-build-formerly-cursor) |
 | GitHub Copilot (VS Code) | [Add the server](#github-copilot-vs-code) |
 | Cline | [Add the server](#cline) |
 | goose | [Add the extension](#goose) |
-| Grok Build | [Install the plugin](#grok-build) |
 | Replit | [Add to Replit](#replit) |
 
 **Works with any client that supports remote MCP servers with OAuth**
@@ -101,7 +100,7 @@ every tool and its parameters.
 
 [![Skills.sh Installs](https://skills.sh/b/Chatway-app/chatway-mcp-server)](https://skills.sh/Chatway-app/chatway-mcp-server)
 
-Make your AI agents more powerful with **Chatway Agent Skills**, ready-to-use workflows that help ChatGPT, Claude, Cursor, Codex, and other compatible AI agents manage customer support through Chatway.
+Make your AI agents more powerful with **Chatway Agent Skills**, ready-to-use workflows that help ChatGPT, Claude, Grok Build, Codex, and other compatible AI agents manage customer support through Chatway.
 
 While the [Chatway MCP Server](https://mcp.chatway.app/mcp) gives AI agents access to your customer conversations, contacts, and support tools, **Agent Skills teach them how to use those tools to complete specific customer support tasks.**
 
@@ -231,7 +230,7 @@ passwords. It then confirms the connection and helps you check it with a test me
 
 ## Install Chatway on your website with a coding agent
 
-Coding agents such as Claude Code, Codex, Cursor, and Replit can add Chatway to your website
+Coding agents such as Claude Code, Codex, Grok Build, and Replit can add Chatway to your website
 without you copying the script from the dashboard. For step-by-step help with your framework or
 platform (Shopify, Wix, WordPress, Webflow, Squarespace and more), add the
 [Install Chatway skill](skills/chatway-install/SKILL.md):
@@ -343,18 +342,38 @@ shows the `chatway` server and its tools.
 Gemini CLI receives the OAuth callback on `localhost`, so sign in on the same machine where
 Gemini CLI is running.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-Install the **Chatway** plugin from the [Cursor Marketplace](https://cursor.com/marketplace).
+**Desktop app**
+
+Install the **Chatway** plugin from the [Grok Build Marketplace](https://cursor.com/marketplace).
 The plugin adds the Chatway MCP server and a Chatway rule that guides the agent to confirm before
 sending replies or making destructive changes.
 
-1. Install the plugin, then open **Cursor Settings → MCP** (or **Tools & MCP**).
+1. Install the plugin, then open **Settings → MCP** (or **Tools & MCP**).
 2. Next to the `chatway` server, click **Connect** (or **Needs login**) and sign in to Chatway.
 3. Once connected, the Chatway tools are listed under the server and available to the agent.
 
 If you previously added Chatway manually in `~/.cursor/mcp.json`, remove that entry so only the
 plugin's server is used.
+
+**Terminal**
+
+This repository is also a Grok Build terminal plugin: it bundles the Chatway MCP server
+(`.mcp.json`) and the [Agent Skills](#agent-skills-ready-to-use-ai-customer-support-workflows) in
+`skills/`.
+
+Open `/plugins` in Grok Build, go to the **Marketplace** tab, and install **chatway**. Then open
+`/mcps`, select `chatway`, and press `i` to sign in to Chatway in your browser.
+
+To add only the MCP server:
+
+```bash
+grok mcp add --transport http chatway https://mcp.chatway.app/mcp
+```
+
+Grok Build opens the Chatway sign-in the first time it uses the server and stores the token in
+`~/.grok/mcp_credentials.json`. Then try: "List my 5 most recent unresolved Chatway conversations."
 
 ### GitHub Copilot (VS Code)
 
@@ -428,23 +447,6 @@ headers empty: goose opens the Chatway sign-in in your browser the first time it
 
 Then try: "List my 5 most recent unresolved Chatway conversations."
 
-### Grok Build
-
-This repository is a Grok Build plugin: it bundles the Chatway MCP server (`.mcp.json`) and the
-[Agent Skills](#agent-skills-ready-to-use-ai-customer-support-workflows) in `skills/`.
-
-Open `/plugins` in Grok Build, go to the **Marketplace** tab, and install **chatway**. Then open
-`/mcps`, select `chatway`, and press `i` to sign in to Chatway in your browser.
-
-To add only the MCP server:
-
-```bash
-grok mcp add --transport http chatway https://mcp.chatway.app/mcp
-```
-
-Grok opens the Chatway sign-in the first time it uses the server and stores the token in
-`~/.grok/mcp_credentials.json`. Then try: "List my 5 most recent unresolved Chatway conversations."
-
 ### Replit
 
 [![Add to Replit](https://replit.com/badge?caption=Add%20to%20Replit)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkNoYXR3YXkiLCJiYXNlVXJsIjoiaHR0cHM6Ly9tY3AuY2hhdHdheS5hcHAvbWNwIn0=)
@@ -513,7 +515,8 @@ Details: [Permissions & access](https://developers.chatway.app/mcp/guides.mcp_pe
 This repository holds Chatway's public listings for the
 [official MCP Registry](https://registry.modelcontextprotocol.io), the
 [Gemini CLI extension gallery](https://geminicli.com/extensions/browse/), the
-[Cursor Marketplace](https://cursor.com/marketplace), and the
+[Grok Build Marketplace](https://cursor.com/marketplace), the
+[xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace), and the
 [Cline MCP Marketplace](https://github.com/cline/mcp-marketplace): manifests, logos, and setup
 guides. Maintainers: see [MAINTAINING.md](MAINTAINING.md).
 
