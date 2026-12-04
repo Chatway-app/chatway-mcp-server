@@ -19,7 +19,7 @@ Feature availability depends on your Chatway plan and the permissions granted to
 
 ## What's included
 
-- **MCP server**: `.mcp.json` points Claude at `https://mcp.chatway.app/mcp`. You sign in to Chatway with OAuth the first time Claude uses it; no API key is stored in the plugin.
+- **MCP server**: `.mcp.json` points Claude at `https://mcp.chatway.app/mcp`. The first time Claude uses it, you authorize Chatway with OAuth, creating a free account without a password or signing in to your existing account; no API key is stored in the plugin.
 - **Skills** in `skills/`:
   - `chatway-ai-reply-assistant`: drafts and sends replies using conversation history and your knowledge base.
   - `chatway-customer-context`: summarizes a customer's history and past issues before you reply.
@@ -41,7 +41,7 @@ Feature availability depends on your Chatway plan and the permissions granted to
 
 1. Install the plugin from the Claude plugin directory.
 2. Ask Claude something like "Summarize my latest Chatway support conversations."
-3. Sign in to Chatway when asked, choose the inboxes Claude may use, and approve access.
+3. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account. Choose the inboxes Claude may use, and approve access.
 
 Setup guides for every client: [developers.chatway.app](https://developers.chatway.app/mcp/guides.mcp_connect_clients).
 
