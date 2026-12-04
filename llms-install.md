@@ -7,15 +7,15 @@ user.
 
 Chatway is a hosted (remote) MCP server. **There is nothing to clone, build, or install**: no
 package, no Docker image, no local process, and no API key. The agent only needs to add one remote
-server entry to the MCP client's configuration. The user then signs in to Chatway in their browser
-(OAuth).
+server entry to the MCP client's configuration. The user then completes Chatway authorization in their
+browser (OAuth), creating a free account or signing in.
 
 | | |
 |---|---|
 | Server name | `chatway` |
 | URL | `https://mcp.chatway.app/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | OAuth 2.1 with dynamic client registration (browser sign-in, no API key) |
+| Authentication | OAuth 2.1 with dynamic client registration (browser signup or sign-in, no API key) |
 
 ## Setup steps
 
@@ -44,10 +44,16 @@ server entry to the MCP client's configuration. The user then signs in to Chatwa
      transport and Chatway responds with HTTP `400`.
    - Do not add `headers`, tokens, or environment variables. Authentication happens through OAuth.
 3. Save the file. The client detects the new server and asks the user to authenticate.
-4. Ask the user to complete Chatway sign-in in the browser window that opens. If no window opens,
-   they can start sign-in from the `chatway` server entry in the client's MCP Servers panel. They sign in with a
-   Chatway **workspace owner or admin** account and choose the widgets, channels, and permissions
-   to share.
+4. Ask the user to complete Chatway authorization in the browser window that opens. If no window
+   opens, they can start authorization from the `chatway` server entry in the client's MCP Servers
+   panel. New users can create a free account without a password. Existing users select **Sign in**
+   and use a workspace **owner or admin** account. The user chooses the widgets, channels and
+   permissions to share and approves access.
+
+   New users receive an email to verify their address and set a password later. Verifying signs out
+   other dashboard sessions; connected AI agents stay connected if the link is opened in the browser
+   the user signed up in, and otherwise need to reconnect. See
+   [Create a Chatway account with your AI agent](https://developers.chatway.app/mcp/guides.mcp_create_account).
 5. Verify the connection by calling the `check-connection` tool, then a read-only tool such as
    `list-conversations`.
 
@@ -55,7 +61,7 @@ Setup is complete when `check-connection` reports an active connection.
 
 ## Available tools
 
-After sign-in, the server exposes tools for working in the Chatway inbox. Which tools appear depends
+After authorization, the server exposes tools for working in the Chatway inbox. Which tools appear depends
 on the permissions the user granted.
 
 | Area | Tools |

@@ -15,8 +15,9 @@ Get notified the moment something happens in your Chatway inbox, without polling
 
 This skill works through the Chatway MCP server, so your AI agent needs an authorized Chatway connection and a client that supports MCP Events (for example ChatGPT Work or OpenClaw).
 
-1. [Create a free Chatway account](https://go.chatway.app/register). Chatway MCP is available on all plans, including Free.
-2. [Connect Chatway to your AI agent](https://developers.chatway.app/mcp/guides.mcp_connect_clients) using `https://mcp.chatway.app/mcp`, choose which inboxes to share, and enable the **Receive real-time events** permission. Existing connections must be edited or re-authorized to add it.
+[Connect Chatway to your AI agent](https://developers.chatway.app/mcp/guides.mcp_connect_clients) using `https://mcp.chatway.app/mcp`, choose which inboxes to share, and enable the **Receive real-time events** permission. Existing connections must be edited or re-authorized to add it.
+
+No existing Chatway account is required. If the user does not have one, guide them through the MCP OAuth connection flow: they can create a free account during authorization without setting a password, and the user completes the browser authorization steps. Chatway MCP is available on all plans, including Free.
 
 ## Available events
 

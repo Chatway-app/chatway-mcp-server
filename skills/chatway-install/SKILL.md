@@ -26,8 +26,8 @@ Add Chatway live chat and AI chatbot to a website with as little effort from the
 
 1. **Chatway MCP connected:** call `get-installation-code`. Use its `script_html` exactly as returned. `placement` and `duplicate_check` repeat the rules below.
 2. **Chatway tools unavailable:** the user may not have an account or the MCP connection.
-   - No account: ask them to [create a free Chatway account](https://go.chatway.app/register).
-   - Connect the Chatway MCP server (`https://mcp.chatway.app/mcp`) using the [client setup guide](https://developers.chatway.app/mcp/guides.mcp_connect_clients) and approve access in the browser. Then call `get-installation-code` and continue.
+   - No account: guide the user to connect Chatway through their AI client's MCP connector. They can create a free Chatway account during OAuth authorization without setting a password. The user completes the browser signup and approves access. Once connected, continue with the installation workflow.
+   - Connect the Chatway MCP server (`https://mcp.chatway.app/mcp`) using the [client setup guide](https://developers.chatway.app/mcp/guides.mcp_connect_clients) and approve access in the browser, creating a free account or signing in. Then call `get-installation-code` and continue.
 3. **Manual fallback** (the client can't connect MCP, or the user prefers it): ask the user to sign in at [go.chatway.app](https://go.chatway.app), open **Settings → Installation**, copy the code, and paste it into the chat. Accept it only if it matches the format above; otherwise ask again.
 
 The same code is available over the REST API (`GET https://developers.chatway.app/api/v1/installation/code` with an `X-API-KEY` header) for scripts and CI. Don't ask for an API key in chat for this.
