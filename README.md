@@ -58,7 +58,7 @@ automation, knowledge base, and mobile apps for iOS and Android.
 No existing Chatway account is required. Connect Chatway to your MCP client and create a free
 account directly during OAuth authorization, or sign in to your existing account.
 
-1. Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
+1. Using Claude or Claude Code? [Connect the official Chatway connector](https://claude.ai/customize/connectors/id/chatway). Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
 2. Start the connection. Create a free Chatway account without a password, or choose **Sign in** if you already have an account.
 3. Select the widgets, channels, and permissions to share and approve access.
 4. Ask your assistant: "Show my latest unresolved Chatway conversations."
@@ -76,7 +76,7 @@ you signed up in, and otherwise need to reconnect. See
 |---|---|
 | ChatGPT | [Install the official plugin](#chatgpt) |
 | Codex | [Install the official plugin](#codex) |
-| Claude | [Connect Claude](#claude) |
+| Claude and Claude Code | [Connect the official connector](#claude) |
 | Gemini CLI | [Install the extension](#gemini-cli) |
 | Grok Build | [Install the plugin](#grok-build-formerly-cursor) |
 | GitHub Copilot (VS Code) | [Add the server](#github-copilot-vs-code) |
@@ -314,16 +314,18 @@ codex mcp login chatway
 
 Connect Chatway to Claude to manage customer conversations, draft or send replies, assign support tickets, and search your knowledge base.
 
-1. Open [Claude](https://claude.ai) and go to **Customize → Connectors**.
-2. Click **+ Add → Add custom connector**.
-3. Enter `Chatway` as the name and paste `https://mcp.chatway.app/mcp` as the remote MCP server URL.
-4. Follow the connector setup flow, using automatic OAuth registration when prompted. No API key or manually created client credentials are required.
-5. Click **Connect**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then authorize the widgets, channels, and permissions Claude can access.
-6. Ask Claude: "Summarize my latest Chatway support conversations."
+**Recommended:** use the official Chatway connector.
 
-For Claude Team or Enterprise, an organization owner may need to add the connector first. The connection also works with Claude Desktop and other supported Claude clients.
+1. Open the [official Chatway connector](https://claude.ai/customize/connectors/id/chatway).
+2. Click **Connect**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account.
+3. Select the widgets, channels, and permissions Claude can access.
+4. Ask Claude: "Summarize my latest Chatway support conversations."
 
-**Claude Code:** Run `claude mcp add --transport http --scope user chatway "https://mcp.chatway.app/mcp"`, then authenticate using `/mcp`.
+The connector works in Claude's supported chat interfaces, including Claude Desktop. No separate Claude plugin installation is needed. On Team and Enterprise plans, an organization owner may need to enable the connector before members can connect.
+
+**Claude Code:** if Claude Code is signed in with the same Claude account, it can use the same connector without adding another MCP server. Open a new session, run `/mcp`, and confirm Chatway is connected. Sessions that use an API key or a third-party model provider may not load Claude connectors; use the manual setup below instead.
+
+**Advanced: manual setup.** In Claude, go to **Customize → Connectors → Add custom connector**, enter `Chatway` as the name and `https://mcp.chatway.app/mcp` as the URL, then connect and authorize. In Claude Code, run `claude mcp add --transport http --scope user chatway "https://mcp.chatway.app/mcp"`, then authenticate using `/mcp`. Use either the connector or a manual entry, not both, to avoid duplicate connections. No API key or manually created client credentials are required.
 
 [Full Claude setup guide](https://developers.chatway.app/mcp/guides.mcp_connect_clients)
 
