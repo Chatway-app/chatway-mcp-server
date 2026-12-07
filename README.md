@@ -84,6 +84,7 @@ you signed up in, and otherwise need to reconnect. See
 | goose | [Add the extension](#goose) |
 | Replit | [Add to Replit](#replit) |
 | Hermes Agent | [Install the plugin](#hermes-agent) |
+| Kiro | [Add to Kiro](#kiro) |
 
 **Works with any client that supports remote MCP servers with OAuth**
 
@@ -528,6 +529,38 @@ Skills load as `chatway:<skill>`, for example `chatway:chatway-support-triage`. 
 - "Find my unread Chatway conversations and summarize each one."
 - "Look up the contact in my latest conversation and show their past chats."
 - "Draft a reply to the newest WhatsApp conversation. Show it to me before sending."
+
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=chatway&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.chatway.app%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Click **Add to Kiro** above and confirm in Kiro. It adds `https://mcp.chatway.app/mcp` with the
+server enabled and no tools auto-approved. The first time Kiro connects, Chatway's authorization
+screen opens in your browser: create a free account without a password or sign in to your existing
+account, then choose the widgets, channels and permissions Kiro can use.
+
+To add it yourself, put this in `~/.kiro/settings/mcp.json` (all workspaces) or
+`.kiro/settings/mcp.json` (one workspace):
+
+```json
+{
+  "mcpServers": {
+    "chatway": {
+      "url": "https://mcp.chatway.app/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+**Kiro CLI:** run `kiro-cli mcp add --name chatway --url https://mcp.chatway.app/mcp --scope global`, then
+sign in when the browser opens. Use `/mcp auth` in a chat to sign in again.
+
+Leave `autoApprove` empty so no Chatway tool is pre-approved. Kiro then asks before Chatway tool
+calls unless you choose **Always allow** or the **Approve for me** mode. Keep an eye on
+`send-message`, which sends a reply the customer sees. Then try: "List my 5 most recent unresolved
+Chatway conversations."
 
 ### Other clients
 

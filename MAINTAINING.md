@@ -133,6 +133,14 @@ hermes plugins enable chatway
 hermes plugins validate chatway
 ```
 
+## Kiro Registry listing
+
+Kiro's MCP server directory is submitted through the form at
+[kiro.dev/registry/submit](https://kiro.dev/registry/submit/?type=mcp) (type **MCP server**), not
+through a file in this repository. The listing points to this repository and the README's
+**Add to Kiro** link. That link holds URL-encoded config: keep it on the production URL, with
+`"disabled": false` and an empty `autoApprove`, and update it if the server URL ever changes.
+
 ## Claude plugin updates
 
 The plugin is listed in the Claude plugin directory through the developer portal at
