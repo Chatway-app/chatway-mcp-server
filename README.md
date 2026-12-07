@@ -83,6 +83,7 @@ you signed up in, and otherwise need to reconnect. See
 | Cline | [Add the server](#cline) |
 | goose | [Add the extension](#goose) |
 | Replit | [Add to Replit](#replit) |
+| Hermes Agent | [Install the plugin](#hermes-agent) |
 
 **Works with any client that supports remote MCP servers with OAuth**
 
@@ -483,6 +484,50 @@ From the command line:
 docker mcp server enable chatway
 docker mcp oauth authorize chatway
 ```
+
+### Hermes Agent
+
+Install the Chatway plugin in [Hermes Agent](https://github.com/NousResearch/hermes-agent). It adds
+the Chatway MCP server and the [Chatway Agent Skills](#available-agent-skills). No Chatway code runs
+inside Hermes: every tool call goes to Chatway's hosted server at `https://mcp.chatway.app/mcp`.
+
+```bash
+hermes plugins install Chatway-app/chatway-mcp-server --no-enable
+hermes plugins enable chatway
+```
+
+Then sign in. The plugin can't start OAuth on its own, so add the server once with OAuth:
+
+```bash
+hermes mcp add chatway --url "https://mcp.chatway.app/mcp" --auth oauth
+hermes mcp test chatway
+```
+
+A browser window opens on the machine running Hermes. Create a free account without a password or
+sign in to your existing account, then choose the widgets, channels and permissions Hermes can use.
+Hermes keeps the token in its own MCP token store. To sign in again, run `hermes mcp login chatway`.
+
+**Approvals.** The plugin marks the Chatway server as untrusted, so Hermes asks before each Chatway
+tool call (Once, Session or Always for that tool). In cron jobs, the messaging gateway and other
+unattended runs, calls that need approval are refused, and the first sign-in can't be completed.
+
+**Actions to know about**
+
+| Effect | Tools |
+|---|---|
+| Sends a message the customer sees | `send-message` |
+| Changes conversations or contacts in your inbox | `assign-conversation`, `handoff-to-human`, `resolve-conversation`, `unresolve-conversation`, `add-note`, `add-tag`, `remove-tag`, `add-custom-data`, `update-custom-data`, `remove-custom-data` |
+| Sends feedback to the Chatway team | `send-feedback` |
+| Reads only | Everything else: listing and searching conversations, messages, contacts, agents, tags and help articles, and checking the installation |
+
+Conversation, contact and help-center content that the tools return is sent to the model provider
+you use with Hermes. The plugin has no telemetry, background process or self-update.
+
+Skills load as `chatway:<skill>`, for example `chatway:chatway-support-triage`. Try:
+
+- "Find my unread Chatway conversations and summarize each one."
+- "Look up the contact in my latest conversation and show their past chats."
+- "Draft a reply to the newest WhatsApp conversation. Show it to me before sending."
 
 ### Other clients
 

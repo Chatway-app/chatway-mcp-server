@@ -14,6 +14,8 @@ rules/chatway.md                     Grok Build desktop rule loaded by the plugi
 .grok-plugin/plugin.json             Grok Build terminal plugin manifest
 .claude-plugin/plugin.json           Claude plugin manifest for installs from the repository root
 .mcp.json                            MCP server config loaded by the Grok Build terminal plugin and root Claude installs
+plugin.json                          Hermes Agent plugin manifest (Agent Plugins v1; marks the server untrusted)
+mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 llms-install.md                      Setup guide for AI agents such as Cline
@@ -109,6 +111,26 @@ To test locally before merging:
 
 ```bash
 grok --plugin-dir .
+```
+
+## Hermes Agent plugin updates
+
+The [Hermes plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog)
+lists this repository in `plugin-catalog/chatway.yaml`, pinned to a full 40-character commit SHA.
+The plugin is made of `plugin.json`, `mcp.json`, and `skills/`. No code of ours runs in Hermes.
+
+Hermes doesn't follow `main`: an update reaches users only through a new pull request to
+`NousResearch/hermes-agent` that moves the entry's `sha` (and `version`) to a commit on `main`. Bump
+`version` in `plugin.json` for user-visible changes, merge to `main`, then open that PR. Never
+force-push `main`: the pinned commit must stay reachable. Keep the entry's description and
+`known_issues` in step with the README's Hermes section.
+
+To test locally before merging:
+
+```bash
+hermes plugins install /path/to/chatway-mcp-server --no-enable
+hermes plugins enable chatway
+hermes plugins validate chatway
 ```
 
 ## Claude plugin updates
