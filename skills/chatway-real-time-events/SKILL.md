@@ -1,10 +1,10 @@
 ---
 name: chatway-real-time-events
-description: Subscribe to Chatway MCP Events and handle incoming event callbacks such as new conversations, visitor messages, assignments, and resolutions. Use when setting up real-time notifications from Chatway, renewing or removing an event subscription, or deciding how to act on a received Chatway event.
+description: Subscribe to Chatway MCP Events and handle incoming event callbacks such as new conversations, visitor messages, assignments, resolutions, and human handoff requests. Use when setting up real-time notifications from Chatway, renewing or removing an event subscription, or deciding how to act on a received Chatway event.
 license: MIT
 metadata:
   author: Chatway
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Chatway Real-time Events
@@ -27,6 +27,7 @@ No existing Chatway account is required. If the user does not have one, guide th
 | `message.received` | A visitor sends a message (agent, AI, and system messages are never sent) | Read conversation messages |
 | `agent.assigned` | A conversation is assigned directly to an agent (not to a group) | Read conversations |
 | `conversation.resolved` | A conversation is resolved | Read conversations |
+| `conversation.human_handoff_requested` | Chatway accepts a new request for human assistance (REST, Chatway AI, or `handoff-to-human`). It does not assign an agent or mean a teammate has replied. | Read conversations |
 
 Events only cover the widgets and channels the connection is authorized for. Call `events/list` for the live catalog and schemas; it only returns events the connection can subscribe to.
 
@@ -65,6 +66,7 @@ Each event is one signed HTTPS `POST` with `webhook-id`, `webhook-timestamp`, `w
 5. Never reply because of a message written by an agent or an AI assistant, including the agent's own replies. Only visitor messages produce `message.received`, but check the author before replying anyway.
 6. When automatically replying to `message.received`, handle the exact message the event points to. Find the event's `message_id` in `list-conversation-messages` instead of assuming the latest message triggered it. If a newer visitor message or a reply already follows it, skip the event: a visitor who sends several messages quickly produces one event per message. This reduces stale and duplicate replies but does not guarantee a single reply; to reply once per burst, handle one conversation at a time and check again right before sending. Notification-only workflows report each message once, using the event's `message_id`.
 7. Respect handoffs: if a human handoff was requested or a teammate is already handling the conversation, do not reply.
+8. On `conversation.human_handoff_requested`, notify the team if the user asked for it, and pause any automated reply workflow for that conversation. Before sending a queued reply, check the current conversation state, and resume only on a confirmed signal that AI handling may resume. Receiving the event needs Read conversations, not the `request_human_handoff` permission; a summary also needs Read conversation messages. A REST handoff produces one event per accepted request (repeats within five minutes produce none); a Chatway AI or `handoff-to-human` handoff produces one while the conversation waits for a human, and another only after it is handed back to AI. The payload has `conversation_id`, `widget_id` (null outside a website widget), `channel`, and `requested_at`, which equals the event `timestamp`. Use `agent.assigned` for assignment updates.
 
 ## Delivery behaviour
 
