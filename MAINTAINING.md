@@ -20,6 +20,7 @@ claude/                              Claude plugin submitted to the Claude plugi
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 llms-install.md                      Setup guide for AI agents such as Cline
 openclaw/                            OpenClaw plugin published to ClawHub (own manifest, skills and dist)
+devin/                               Devin plugin listed in the Devin marketplace (manifest, MCP server and logo)
 assets/                              Chatway logos used by listings
 .github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Grok Build desktop plugin on pull requests
 .github/workflows/publish-mcp.yml    Publishes server.json to the MCP Registry on version tags
@@ -131,6 +132,24 @@ To test locally before merging:
 hermes plugins install /path/to/chatway-mcp-server --no-enable
 hermes plugins enable chatway
 hermes plugins validate chatway
+```
+
+## Devin plugin updates
+
+The [Devin marketplace](https://github.com/CognitionAI/devin-marketplace) lists the `devin/` folder
+through a wrapper, `plugins/chatway/.devin-plugin/plugin.json`, that pins it to a full 40-character
+commit SHA. The plugin is `devin/.devin-plugin/plugin.json` and `devin/logo.svg`. The wrapper copies
+`name`, `displayName`, `description`, `shortDescription`, `homepage` and `repository` from our
+manifest, so keep them in step.
+
+Devin doesn't follow `main`: an update reaches users only through a pull request to
+`CognitionAI/devin-marketplace` that moves the wrapper's `sha` to a commit on `main`. Never
+force-push `main`: the pinned commit must stay reachable.
+
+To test locally before merging:
+
+```bash
+devin plugins install --local ./devin
 ```
 
 ## Kiro Registry listing
