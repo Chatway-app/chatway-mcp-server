@@ -43,7 +43,8 @@ knowledge base.
 ## Real-time events
 
 - Clients that support MCP Events can call `events/subscribe` to receive `conversation.created`,
-  `message.received`, `agent.assigned`, and `conversation.resolved` for the authorized inboxes.
+  `message.received`, `agent.assigned`, `conversation.resolved`, and
+  `conversation.human_handoff_requested` for the authorized inboxes.
   This needs the **Receive real-time events** permission, plus **Read conversation messages** for
   `message.received` and **Read conversations** for the other events. Renew before `refreshBefore`
   (at most 24 hours).
