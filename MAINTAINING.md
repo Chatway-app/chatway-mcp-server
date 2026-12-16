@@ -9,17 +9,20 @@ instructions, see the [README](README.md).
 server.json                          MCP Registry manifest
 gemini-extension.json                Gemini CLI extension manifest (must stay at the repo root)
 GEMINI.md                            Context loaded by Gemini CLI for the extension
-.cursor-plugin/plugin.json           Cursor plugin manifest (includes the MCP server)
-rules/chatway.md                     Cursor rule loaded by the plugin
-.grok-plugin/plugin.json             Grok Build plugin manifest
+.cursor-plugin/plugin.json           Grok Build desktop plugin manifest (formerly Cursor; includes the MCP server)
+rules/chatway.md                     Grok Build desktop rule loaded by the plugin
+.grok-plugin/plugin.json             Grok Build terminal plugin manifest
 .claude-plugin/plugin.json           Claude plugin manifest for installs from the repository root
-.mcp.json                            MCP server config loaded by the Grok Build plugin and root Claude installs
+.mcp.json                            MCP server config loaded by the Grok Build terminal plugin and root Claude installs
+plugin.json                          Hermes Agent plugin manifest (Agent Plugins v1; marks the server untrusted)
+mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 llms-install.md                      Setup guide for AI agents such as Cline
 openclaw/                            OpenClaw plugin published to ClawHub (own manifest, skills and dist)
+devin/                               Devin plugin listed in the Devin marketplace (manifest, MCP server and logo)
 assets/                              Chatway logos used by listings
-.github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Cursor plugin on pull requests
+.github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Grok Build desktop plugin on pull requests
 .github/workflows/publish-mcp.yml    Publishes server.json to the MCP Registry on version tags
 ```
 
@@ -84,18 +87,18 @@ To test changes locally before merging:
 gemini extensions link .
 ```
 
-## Cursor plugin updates
+## Grok Build desktop plugin updates (formerly Cursor)
 
-The Cursor Marketplace is curated: the plugin is submitted once at
-[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and reviewed by Cursor.
+The Grok Build Marketplace is curated: the plugin is submitted once at
+[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and reviewed by Grok Build.
 Bump `version` in `.cursor-plugin/plugin.json` for user-visible changes and keep every path in
-the manifest relative. Cursor manages how listed plugins pick up new versions; check its plugin
+the manifest relative. Grok Build manages how listed plugins pick up new versions; check its plugin
 docs or the publisher dashboard after merging changes to `main`.
 
 To test locally, copy this folder (not a symlink) to `~/.cursor/plugins/local/chatway`, then run
-**Developer: Reload Window** in Cursor.
+**Developer: Reload Window** in Grok Build.
 
-## Grok Build plugin updates
+## Grok Build terminal plugin updates
 
 The [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) lists this repository
 as a remote source pinned to a commit SHA, so nothing is vendored there. The plugin is made of
@@ -110,6 +113,52 @@ To test locally before merging:
 ```bash
 grok --plugin-dir .
 ```
+
+## Hermes Agent plugin updates
+
+The [Hermes plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog)
+lists this repository in `plugin-catalog/chatway.yaml`, pinned to a full 40-character commit SHA.
+The plugin is made of `plugin.json`, `mcp.json`, and `skills/`. No code of ours runs in Hermes.
+
+Hermes doesn't follow `main`: an update reaches users only through a new pull request to
+`NousResearch/hermes-agent` that moves the entry's `sha` (and `version`) to a commit on `main`. Bump
+`version` in `plugin.json` for user-visible changes, merge to `main`, then open that PR. Never
+force-push `main`: the pinned commit must stay reachable. Keep the entry's description and
+`known_issues` in step with the README's Hermes section.
+
+To test locally before merging:
+
+```bash
+hermes plugins install /path/to/chatway-mcp-server --no-enable
+hermes plugins enable chatway
+hermes plugins validate chatway
+```
+
+## Devin plugin updates
+
+The [Devin marketplace](https://github.com/CognitionAI/devin-marketplace) lists the `devin/` folder
+through a wrapper, `plugins/chatway/.devin-plugin/plugin.json`, that pins it to a full 40-character
+commit SHA. The plugin is `devin/.devin-plugin/plugin.json` and `devin/logo.svg`. The wrapper copies
+`name`, `displayName`, `description`, `shortDescription`, `homepage` and `repository` from our
+manifest, so keep them in step.
+
+Devin doesn't follow `main`: an update reaches users only through a pull request to
+`CognitionAI/devin-marketplace` that moves the wrapper's `sha` to a commit on `main`. Never
+force-push `main`: the pinned commit must stay reachable.
+
+To test locally before merging:
+
+```bash
+devin plugins install --local ./devin
+```
+
+## Kiro Registry listing
+
+Kiro's MCP server directory is submitted through the form at
+[kiro.dev/registry/submit](https://kiro.dev/registry/submit/?type=mcp) (type **MCP server**), not
+through a file in this repository. The listing points to this repository and the README's
+**Add to Kiro** link. That link holds URL-encoded config: keep it on the production URL, with
+`"disabled": false` and an empty `autoApprove`, and update it if the server URL ever changes.
 
 ## Claude plugin updates
 
