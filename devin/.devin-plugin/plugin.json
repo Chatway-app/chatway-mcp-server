@@ -1,0 +1,17 @@
+{
+  "name": "chatway",
+  "displayName": "Chatway",
+  "description": "Triage live chat, WhatsApp, Messenger, Instagram and email conversations, then reply, assign and resolve them",
+  "shortDescription": "Live chat inbox and support replies",
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "logo": "logo.svg",
+  "keywords": [
+    "Customer & Sales"
+  ],
+  "mcpServers": {
+    "chatway": {
+      "url": "https://mcp.chatway.app/mcp"
+    }
+  }
+}
