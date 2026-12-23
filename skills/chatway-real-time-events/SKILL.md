@@ -75,7 +75,7 @@ Each event is one signed HTTPS `POST` with `webhook-id`, `webhook-timestamp`, `w
 - If the endpoint keeps failing for at least an hour (20 or more failures since the last successful delivery), the subscription is suspended. Fix the endpoint, then call `events/subscribe` again to verify it and resume.
 - Events are not guaranteed to arrive in order. Each delivery is sent and retried on its own, so use the body's `timestamp` and the conversation's current state, not arrival order.
 - Missed events are not replayed. After downtime, use `list-conversations` to catch up.
-- Turning off **Receive real-time events**, removing an inbox, or disconnecting stops delivery for that scope immediately, including queued retries. Turning off the permission or disconnecting also ends the subscriptions; removing an inbox stops only that inbox. Turning access back on does not resume old subscriptions: subscribe again.
+- Turning off **Receive real-time events**, removing an inbox, or disconnecting stops delivery for that scope immediately, including queued retries. Turning off the permission or disconnecting also ends the subscriptions; removing an inbox stops only that inbox, and adding it back resumes it. Turning a removed permission back on, or reconnecting, does not resume old subscriptions: subscribe again.
 
 ## Test live updates
 
