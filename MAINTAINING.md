@@ -17,7 +17,7 @@ rules/chatway.md                     Grok Build desktop rule loaded by the plugi
 plugin.json                          Hermes Agent plugin manifest (Agent Plugins v1; marks the server untrusted)
 mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
-claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/ (skills, .mcp.json and LICENSE are generated)
+claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/ or shopify/ (skills, .mcp.json and LICENSE are generated)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 platform-skills/<platform>/          Skills used only by that platform's Claude plugin, and its list of shared skills
 scripts/build-claude-plugin.sh       Builds and validates a claude-plugins/<platform>/ bundle
@@ -186,20 +186,25 @@ To test locally before merging:
 claude plugin validate claude
 ```
 
-## Platform Claude plugins (WooCommerce)
+## Platform Claude plugins (WooCommerce, Shopify)
 
-`claude-plugins/woocommerce/` is a separate plugin, **WooCommerce Customer Support by Chatway**. It is
-submitted on its own at [claude.ai/directory/manage](https://claude.ai/directory/manage) from that
-folder, and uses the same MCP server and OAuth as `claude/`.
+Each folder in `claude-plugins/` is a separate plugin:
+
+- `claude-plugins/woocommerce/`: **WooCommerce Customer Support by Chatway**
+- `claude-plugins/shopify/`: **Shopify Customer Support by Chatway**
+
+Each one is submitted on its own at [claude.ai/directory/manage](https://claude.ai/directory/manage)
+from its folder, and uses the same MCP server and OAuth as `claude/`. Below, `<platform>` is
+`woocommerce` or `shopify`.
 
 | To change | Edit |
 |---|---|
 | A shared skill | `skills/<skill>/` |
-| A WooCommerce skill | `platform-skills/woocommerce/<skill>/` |
-| Which shared skills are included | `platform-skills/woocommerce/shared-skills.txt` |
-| Name, description, version, icon or README | `claude-plugins/woocommerce/` |
+| A platform's own skill | `platform-skills/<platform>/<skill>/` |
+| Which shared skills are included | `platform-skills/<platform>/shared-skills.txt` |
+| Name, description, version, icon or README | `claude-plugins/<platform>/` |
 
-Never edit `claude-plugins/woocommerce/skills/`, `.mcp.json` or `LICENSE` there: the build overwrites
+Never edit `claude-plugins/<platform>/skills/`, `.mcp.json` or `LICENSE` there: the build overwrites
 them. On every push that touches these files, the **Claude plugins** workflow rebuilds the bundle,
 validates it, and commits it to the same branch if it changed. Bump `version` in the plugin's
 `plugin.json` for user-visible changes, including changes to a shared skill.
@@ -207,8 +212,8 @@ validates it, and commits it to the same branch if it changed. Bump `version` in
 To build and test locally before pushing:
 
 ```bash
-scripts/build-claude-plugin.sh woocommerce
-claude plugin validate claude-plugins/woocommerce
+scripts/build-claude-plugin.sh shopify
+claude plugin validate claude-plugins/shopify
 ```
 
 To add another platform, create `platform-skills/<platform>/` with its skills and `shared-skills.txt`,
