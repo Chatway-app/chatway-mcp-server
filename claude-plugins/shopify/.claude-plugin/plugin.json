@@ -2,7 +2,7 @@
   "name": "chatway-shopify",
   "displayName": "Shopify Customer Support by Chatway",
   "version": "1.0.0",
-  "description": "Manage Shopify customer support, live chat and sales inquiries from Claude with Chatway. Find unanswered questions about Shop Pay, discount codes and product variants, and draft follow-ups. Draft personalized replies to order, shipping and refund questions, prioritize conversations and discover recurring customer complaints. Connect website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Includes Shopify app installation guidance. Live order lookup and modification are not supported.",
+  "description": "Manage Shopify customer support, live chat and sales inquiries with AI. Find unanswered questions about Shop Pay, discount codes and product variants, and draft follow-ups. Draft personalized replies to order, shipping and refund questions, prioritize support tickets and discover recurring customer complaints. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders.",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"
@@ -39,7 +39,37 @@
     "facebook-messenger",
     "instagram",
     "email-support",
-    "chatway"
+    "chatway",
+    "shopify-support",
+    "shopify-helpdesk",
+    "shopify-chat",
+    "shopify-chatbot",
+    "shopify-customer-service",
+    "shopify-app",
+    "ecommerce",
+    "ecommerce-support",
+    "online-store",
+    "customer-experience",
+    "customer-feedback",
+    "sales-assistant",
+    "sales-inquiries",
+    "customer-engagement",
+    "ticketing",
+    "support-automation",
+    "ai-assistant",
+    "shipping-inquiries",
+    "order-inquiries",
+    "returns-and-refunds",
+    "conversion-optimization",
+    "customer-insights"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support",
+    "industry": "retail-ecommerce"
+  }
 }
