@@ -2,7 +2,7 @@
   "name": "chatway-woocommerce",
   "displayName": "WooCommerce Customer Support by Chatway",
   "version": "1.0.0",
-  "description": "Manage WooCommerce customer support, live chat and sales inquiries from Claude with Chatway. Identify checkout issues and payment failures. Draft personalized replies to order, shipping and refund questions, prioritize conversations and discover recurring customer complaints. Connect website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Includes WordPress installation guidance and WooCommerce troubleshooting reports. Live order lookup and modification are not supported.",
+  "description": "Manage WooCommerce customer support, live chat and sales inquiries with AI. Identify checkout issues, payment failures and potential lost sales. Draft personalized replies to order, shipping and refund questions, prioritize support tickets and generate troubleshooting reports for your WordPress developer. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders.",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"
@@ -39,7 +39,41 @@
     "facebook-messenger",
     "instagram",
     "email-support",
-    "chatway"
+    "chatway",
+    "woocommerce-support",
+    "woocommerce-helpdesk",
+    "woocommerce-chat",
+    "woocommerce-chatbot",
+    "woocommerce-customer-service",
+    "wordpress-customer-support",
+    "wordpress-chat",
+    "wordpress-helpdesk",
+    "wordpress-plugin",
+    "ecommerce",
+    "ecommerce-support",
+    "online-store",
+    "customer-experience",
+    "customer-feedback",
+    "sales-assistant",
+    "sales-inquiries",
+    "customer-engagement",
+    "ticketing",
+    "support-automation",
+    "ai-assistant",
+    "payment-failures",
+    "shipping-inquiries",
+    "order-inquiries",
+    "returns-and-refunds",
+    "conversion-optimization",
+    "customer-insights"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support",
+    "industry": "retail-ecommerce"
+  }
 }
