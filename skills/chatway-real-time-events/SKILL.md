@@ -1,6 +1,6 @@
 ---
 name: chatway-real-time-events
-description: Subscribe to Chatway MCP Events and handle incoming event callbacks such as new conversations, visitor messages, assignments, resolutions, and human handoff requests. Use when setting up real-time notifications from Chatway, renewing or removing an event subscription, or deciding how to act on a received Chatway event.
+description: Subscribe to Chatway MCP Events and handle incoming event callbacks such as new conversations, visitor messages, assignments, resolutions, and human handoff requests. Use when setting up real-time notifications from Chatway, renewing or removing an event subscription, or deciding how to act on a received Chatway event. Works only in clients that support MCP Events, so check support first.
 license: MIT
 metadata:
   author: Chatway
@@ -10,6 +10,16 @@ metadata:
 # Chatway Real-time Events
 
 Get notified the moment something happens in your Chatway inbox, without polling or setting up separate webhooks. Chatway pushes small, signed MCP Events to your agent, and your agent reads the full context through the Chatway MCP tools.
+
+## Check support first
+
+Do this before giving setup steps or promising alerts.
+
+1. Check that this client can really subscribe in this session: `events/list` and `events/subscribe`, or the client's own events tool, must be available to you. A working Chatway connection, a completed sign-in or the **Receive real-time events** permission does not prove it.
+2. If they aren't available, or you can't confirm it, call `check-connection` and tell the user what its `events.guidance` says. Say plainly that real-time events aren't available in this app, and stop the setup.
+3. Don't create a scheduled check, loop or reminder in its place. If the user asks for an alternative, explain that it is a repeated check and not real time, and set it up only after they agree.
+
+In Claude, treat events as unsupported unless step 1 confirms them.
 
 ## Get started
 

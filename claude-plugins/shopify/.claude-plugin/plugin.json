@@ -1,7 +1,7 @@
 {
   "name": "chatway-shopify",
   "displayName": "Shopify Customer Support by Chatway",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage Shopify customer support, live chat and sales inquiries with AI. Identify potential sales opportunities and unanswered questions about Shop Pay, discount codes and product variants. Draft personalized replies to order, shipping, tracking and refund requests. Prioritize support tickets and discover recurring customer complaints across website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email. Works with Chatway conversations without direct access to live orders.",
   "author": {
     "name": "Chatway",

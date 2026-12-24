@@ -27,6 +27,24 @@ Chatway brings website live chat, WhatsApp Business, Facebook Messenger, Instagr
 
 Chatway's built-in AI can answer questions about products, orders and carts when you turn on those store sources in Chatway. That feature is separate from this plugin.
 
+## Actions Claude can take
+
+The plugin connects Claude to your Chatway account. With the permissions you grant, Claude can:
+
+- **Send messages to customers:** replies in any connected channel, and approved WhatsApp templates. A sent message can't be unsent.
+- **Change conversations:** assign or unassign teammates, resolve, reopen, mark as unread, and request a human handoff.
+- **Change customer details:** add internal notes, and add, change or remove tags and custom data.
+- **Change your Help Center:** create, edit, publish, unpublish and delete articles and categories. Publishing makes them public, and deleting removes them.
+- **Send feedback to Chatway:** see below.
+
+Chatway asks for your approval before it publishes, unpublishes or deletes Help Center content, edits a published article, or assigns, resolves or reopens several conversations at once. The skills in this plugin also tell Claude to show you a reply or change before making it.
+
+Claude can't make payments, change who has access to your Chatway account, or delete conversations.
+
+### Feedback to the Chatway team
+
+If a Chatway tool fails, Claude can offer to email a short problem report to the Chatway team, so we can fix it. Claude shows you the full report first, and nothing is sent until you approve it. The report has the problem description, your account email, your website domains and platforms, and the name of the AI app you use. It must not include customer messages, conversation summaries, customer data or passwords.
+
 ## What's included
 
 - **MCP server**: `.mcp.json` connects Claude to `https://mcp.chatway.app/mcp`. The first time Claude uses it, you authorize Chatway with OAuth. Create a free account without a password or sign in to your existing one. No API key is stored in the plugin.
@@ -40,7 +58,7 @@ Chatway's built-in AI can answer questions about products, orders and carts when
   - `chatway-support-insights`: finds recurring issues and knowledge gaps.
   - `chatway-connect-channels`: guides you through connecting WhatsApp Business, Messenger, Instagram and email, and checks the result.
   - `chatway-smart-routing`: finds conversations that need a person and suggests who should take them.
-  - `chatway-real-time-events`: helps set up alerts for new Chatway messages and conversations. Works only in apps that support MCP Events.
+  - `chatway-real-time-events`: covers real-time alerts for new messages and conversations. Chatway offers these for ChatGPT and OpenClaw, not for Claude yet, so Claude will tell you they aren't available.
 
 The plugin contains only instructions and the MCP connection. It runs no scripts on your computer. Claude reads and updates Chatway data through the MCP server, within the inboxes and permissions you choose.
 

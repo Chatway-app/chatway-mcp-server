@@ -140,7 +140,7 @@ To test, send an email to the user's support address from another mailbox and ch
 | `connected` but no test message appears | Wait a minute and check again. Make sure the test came from a different account, to the right Page, account, number or address. Then reconnect. |
 | Email doesn't arrive | Check that forwarding is on and confirmed with the provider, and that it forwards to the exact `@chatwaymail.com` address. |
 
-When a Chatway tool fails or lacks something you need, report it with `send-feedback`.
+When a Chatway tool fails or lacks something you need, offer to report it with `send-feedback`. Show the user the full report first, and send it only if they approve.
 
 ## Example prompts
 
