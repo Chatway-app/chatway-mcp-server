@@ -1,8 +1,8 @@
 {
   "name": "chatway-woocommerce",
   "displayName": "WooCommerce Customer Support by Chatway",
-  "version": "1.0.2",
-  "description": "Manage WooCommerce customer support, live chat and sales inquiries with AI. Identify checkout issues, payment failures and potential lost sales. Draft personalized replies to order, shipping and refund questions, prioritize support tickets and generate troubleshooting reports for your WordPress developer. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders.",
+  "version": "1.0.3",
+  "description": "Manage WooCommerce customer support and sales inquiries with AI. Identify checkout issues, payment failures and lost sales opportunities. Draft personalized replies to order, shipping and refund questions, prioritize tickets and generate reports for your WordPress developer. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"

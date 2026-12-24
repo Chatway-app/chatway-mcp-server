@@ -1,5 +1,7 @@
 # Chatway Customer Support for Claude
 
+**What Claude can do in your Chatway account:** with the permissions you grant, Claude can send replies and WhatsApp templates to customers; assign, unassign, resolve and reopen conversations, mark them unread and request a human; add notes; add, change or remove tags and custom data; create, edit, publish, unpublish and delete Help Center articles and categories; and email a problem report to the Chatway team. Customer messages and changes to a single conversation run right away. Changing several conversations at once, publishing, unpublishing or deleting Help Center content, editing published articles, and sending a problem report need your approval first. No tool can make payments, change who has access to your account, or delete conversations. [See every action](#actions-claude-can-take).
+
 Turn Claude into your AI customer support assistant with [Chatway](https://chatway.app), an omnichannel customer support platform that brings website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs, and email together in one shared inbox.
 
 Connect Claude to Chatway using the official remote MCP server and seven ready-to-use Agent Skills. Find customer conversations, use your knowledge base to draft accurate answers, send replies directly, and hand off conversations to human agents when needed.
