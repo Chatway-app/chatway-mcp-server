@@ -2,7 +2,7 @@
 
 Turn Claude into your AI customer support assistant with [Chatway](https://chatway.app), an omnichannel customer support platform that brings website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs, and email together in one shared inbox.
 
-Connect Claude to Chatway using the official remote MCP server and six ready-to-use Agent Skills. Find customer conversations, use your knowledge base to draft accurate answers, send replies directly, and hand off conversations to human agents when needed.
+Connect Claude to Chatway using the official remote MCP server and seven ready-to-use Agent Skills. Find customer conversations, use your knowledge base to draft accurate answers, send replies directly, and hand off conversations to human agents when needed.
 
 ## What you can do
 
@@ -30,6 +30,12 @@ The plugin connects Claude to your Chatway account. With the permissions you gra
 Chatway asks for your approval before it publishes, unpublishes or deletes Help Center content, edits a published article, or assigns, resolves or reopens several conversations at once. The skills in this plugin also tell Claude to show you a reply or change before making it.
 
 Claude can't make payments, change who has access to your Chatway account, or delete conversations.
+
+### Your conversations with Claude
+
+Chatway does not collect your conversation history with Claude. It receives only what Claude sends when it uses a Chatway tool, such as a search, a reply or a note.
+
+Internal notes, including summaries for your team, are added only after you approve them. They are saved only in your Chatway inbox, where your team can read them, and customers never see them.
 
 ### Feedback to the Chatway team
 
