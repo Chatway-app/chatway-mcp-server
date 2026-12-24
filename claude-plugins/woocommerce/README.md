@@ -64,6 +64,6 @@ Feature availability depends on your Chatway plan and the permissions granted to
 - [Terms of Service](https://chatway.app/terms-of-service)
 - Security: see [SECURITY.md](https://github.com/Chatway-app/chatway-mcp-server/blob/main/SECURITY.md)
 
-WooCommerce and WordPress are trademarks of their respective owners. This plugin is made by Chatway and is not an official WooCommerce product.
+WooCommerce® and its associated designs are trademarks of Automattic Inc. This plugin is made by Chatway and is not affiliated with or endorsed by Automattic or WooCommerce.
 
 Licensed under the MIT License.

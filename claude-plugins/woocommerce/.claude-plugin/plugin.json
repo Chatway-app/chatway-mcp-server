@@ -2,7 +2,7 @@
   "name": "chatway-woocommerce",
   "displayName": "WooCommerce Customer Support by Chatway",
   "version": "1.0.0",
-  "description": "Manage WooCommerce customer support in Claude with Chatway. Find repeated checkout and payment problems, answer order, delivery and refund questions with reply drafts you approve, and prepare clear reports for your WordPress developer. Set up Chatway live chat on your store, and explain order tracking and cart self-service. Works with conversations from website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs, and email. Does not look up or change live WooCommerce orders.",
+  "description": "Manage WooCommerce customer support, live chat and sales inquiries from Claude with Chatway. Identify checkout issues and payment failures. Draft personalized replies to order, shipping and refund questions, prioritize conversations and discover recurring customer complaints. Connect website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Includes WordPress installation guidance and WooCommerce troubleshooting reports. Live order lookup and modification are not supported.",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"

@@ -25,15 +25,18 @@ A Chatway workspace can hold several stores.
 
 1. Find the stores first. Call `get-installation-status` without a domain to list the account's websites, and look at `widget_id` and the host of `origin_url` on conversations from `list-conversations`.
 2. If there is more than one possible store and the user has not named one, ask which store they mean before you analyze or draft anything. Never pick one yourself or merge stores.
-3. Keep only conversations whose `origin_url` host or `widget_id` belongs to that store. `search-conversations` returns neither field, so open each match with `get-conversation` before using it.
-4. Conversations from WhatsApp, Messenger, Instagram or email may have no store URL. List them as **store not confirmed** and leave them out of the store's counts unless the user or the conversation confirms the store.
+3. Decide the store for each conversation by its domain first:
+   - **`origin_url` is present:** its host decides. If the host is another store, leave the conversation out, even when the `widget_id` matches.
+   - **`origin_url` is missing:** use `widget_id` only if that widget belongs to one store. If conversations with the same `widget_id` show more than one store host, or you can't tell, the widget doesn't identify the store.
+   - **Neither decides it:** mark the conversation **store not confirmed**. This is common for WhatsApp, Messenger, Instagram and email. Keep it out of the store's counts unless the user or the conversation itself confirms the store.
+4. Treat `www.` and the bare domain as the same store. Ask before treating any other subdomain, such as a staging or regional site, as the same store.
 5. `search-knowledge-base` searches the whole workspace and does not say which store an answer belongs to. With several stores, ask the user to confirm a policy or store-specific answer applies to this store before putting it in a reply.
 
 ## Workflow
 
 1. **Set the scope.** Confirm the store and the period. "This week" means the last 7 days unless the user says otherwise; state the exact dates you used.
-2. **Collect.** `list-conversations` has no date filter and lists newest first. Use `status: all` and page through until you pass the start of the period. Also use `search-conversations` with words such as "payment", "checkout", "declined", "card", "on hold", "failed" and the gateway names the store uses, in the customers' languages.
-3. **Read.** Open each likely match with `list-conversation-messages`. Use the message `created_at` to confirm the report falls in the period. A preview or search match alone is not evidence.
+2. **Collect.** Page through `list-conversations` with `status: all` and `per_page: 100`. It has no date filter and lists the most recently updated first, so follow `next_page` until `updated_at` is older than the start of the period, or `has_more` is false. Don't use `search-conversations` to find payment problems: it matches only contact names and emails, page URLs and email subjects, never message text.
+3. **Read.** Open every conversation for this store in the period with `list-conversation-messages`, and follow `next_before_sort_number` until you pass the start of the period. Find payment and checkout problems from what the messages say, in any language. The list preview shows only the last message, so never skip a conversation because its preview looks unrelated. Use each message's `created_at` to confirm the report falls in the period. If there are too many to read, say how many you read and call the result partial.
 4. **Extract only what was written:** payment gateway or method, exact error text, page URL, order state, device and browser, time, and what the customer already tried. Use **not stated** for anything missing. `origin_url` is where the chat came from, not always the page with the error, so label it that way.
 5. **Group** by gateway, then error, then page URL. Count conversations and customers, not messages. An issue is **repeated** only with at least 2 separate customers; list the rest as single reports. Don't merge different errors because they look similar.
 6. **Separate order states.** Use these only when the conversation mentions them:
