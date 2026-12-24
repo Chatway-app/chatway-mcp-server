@@ -1,5 +1,8 @@
 # Shared skills from skills/ to include in the WooCommerce Claude plugin, one per line.
 chatway-ai-reply-assistant
+chatway-connect-channels
 chatway-customer-context
+chatway-real-time-events
+chatway-smart-routing
 chatway-support-insights
 chatway-support-triage

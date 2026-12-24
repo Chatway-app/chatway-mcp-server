@@ -16,6 +16,7 @@ Chatway brings website live chat, WhatsApp Business, Facebook Messenger, Instagr
 - **Refund requests:** Compare requests with your approved policy and flag exceptions for you to decide.
 - **Store setup:** Install the Chatway WordPress plugin on your store and check the connection.
 - **Everyday support:** Triage unresolved conversations, review a customer's history, and find recurring questions.
+- **Channels and routing:** Connect WhatsApp Business, Messenger, Instagram and email, and pass conversations to the right teammate.
 
 ## What it does not do
 
@@ -37,6 +38,9 @@ Chatway's built-in AI can answer questions about products, orders and carts when
   - `chatway-customer-context`: summarizes a customer's history before you reply.
   - `chatway-support-triage`: reviews unresolved conversations and prioritizes urgent ones.
   - `chatway-support-insights`: finds recurring issues and knowledge gaps.
+  - `chatway-connect-channels`: guides you through connecting WhatsApp Business, Messenger, Instagram and email, and checks the result.
+  - `chatway-smart-routing`: finds conversations that need a person and suggests who should take them.
+  - `chatway-real-time-events`: helps set up alerts for new Chatway messages and conversations. Works only in apps that support MCP Events.
 
 The plugin contains only instructions and the MCP connection. It runs no scripts on your computer. Claude reads and updates Chatway data through the MCP server, within the inboxes and permissions you choose.
 
