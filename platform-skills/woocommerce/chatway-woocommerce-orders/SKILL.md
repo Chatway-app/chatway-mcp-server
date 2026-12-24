@@ -25,9 +25,16 @@ A Chatway workspace can hold several stores.
 
 1. Find the stores first. Call `get-installation-status` without a domain to list the account's websites, and look at `widget_id` and the host of `origin_url` on conversations from `list-conversations`.
 2. If there is more than one possible store and the user has not named one, ask which store they mean before you analyze or draft anything. Never pick one yourself or merge stores.
-3. Keep only conversations whose `origin_url` host or `widget_id` belongs to that store. `search-conversations` returns neither field, so open each match with `get-conversation` before using it.
-4. Conversations from WhatsApp, Messenger, Instagram or email may have no store URL. List them as **store not confirmed** and leave them out of the store's counts unless the user or the conversation confirms the store.
+3. Decide the store for each conversation by its domain first:
+   - **`origin_url` is present:** its host decides. If the host is another store, leave the conversation out, even when the `widget_id` matches.
+   - **`origin_url` is missing:** use `widget_id` only if that widget belongs to one store. If conversations with the same `widget_id` show more than one store host, or you can't tell, the widget doesn't identify the store.
+   - **Neither decides it:** mark the conversation **store not confirmed**. This is common for WhatsApp, Messenger, Instagram and email. Keep it out of the store's counts unless the user or the conversation itself confirms the store.
+4. Treat `www.` and the bare domain as the same store. Ask before treating any other subdomain, such as a staging or regional site, as the same store.
 5. `search-knowledge-base` searches the whole workspace and does not say which store an answer belongs to. With several stores, ask the user to confirm a policy or store-specific answer applies to this store before putting it in a reply.
+
+## Find the conversations
+
+To find all order or refund questions, page through `list-conversations` and read the messages with `list-conversation-messages`. The preview shows only the last message. `search-conversations` never searches message text: use it only to find a customer by name or email, a page URL or an email subject. State how many conversations you read.
 
 ## "Where is my order?" conversations
 
