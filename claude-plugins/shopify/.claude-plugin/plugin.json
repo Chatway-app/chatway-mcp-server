@@ -2,7 +2,7 @@
   "name": "chatway-shopify",
   "displayName": "Shopify Customer Support by Chatway",
   "version": "1.0.0",
-  "description": "Manage Shopify customer support, live chat and sales inquiries with AI. Find unanswered questions about Shop Pay, discount codes and product variants, and draft follow-ups. Draft personalized replies to order, shipping and refund questions, prioritize support tickets and discover recurring customer complaints. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders.",
+  "description": "Manage Shopify customer support, live chat and sales inquiries with AI. Identify potential sales opportunities and unanswered questions about Shop Pay, discount codes and product variants. Draft personalized replies to order, shipping, tracking and refund requests. Prioritize support tickets and discover recurring customer complaints across website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email. Works with Chatway conversations without direct access to live orders.",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"
@@ -61,7 +61,19 @@
     "order-inquiries",
     "returns-and-refunds",
     "conversion-optimization",
-    "customer-insights"
+    "customer-insights",
+    "shopify-inbox",
+    "shopify-customer-service-chat",
+    "shopify-checkout",
+    "shopify-returns",
+    "shopify-fulfillment",
+    "shopify-live-support",
+    "sales-opportunities",
+    "pre-sales-support",
+    "customer-retention",
+    "order-status",
+    "whatsapp-business",
+    "instagram-dms"
   ],
   "icon": "./.claude-plugin/icon.png",
   "classification": {
