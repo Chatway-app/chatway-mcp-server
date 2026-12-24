@@ -13,7 +13,9 @@ Get notified the moment something happens in your Chatway inbox, without polling
 
 ## Get started
 
-This skill works through the Chatway MCP server, so your AI agent needs an authorized Chatway connection and a client that supports MCP Events (for example ChatGPT Work or OpenClaw).
+This skill works through the Chatway MCP server, so your AI agent needs an authorized Chatway connection and a client that supports MCP Events. Chatway offers real-time events to ChatGPT and OpenClaw connections only. In ChatGPT, use a **Work** chat (desktop app: **Work** + **Cloud**) or a **dot**; regular chats and Codex don't support events. In OpenClaw, sign in with `openclaw mcp login chatway`, then enable the bundled `mcp-events` plugin with a public HTTPS `callbackOrigin` and restart.
+
+To automate replies, enable Receive real-time events and create an event-triggered workflow in a supported assistant.
 
 [Connect Chatway to your AI agent](https://developers.chatway.app/mcp/guides.mcp_connect_clients) using `https://mcp.chatway.app/mcp`, choose which inboxes to share, and enable the **Receive real-time events** permission. Existing connections must be edited or re-authorized to add it.
 
@@ -75,7 +77,27 @@ Each event is one signed HTTPS `POST` with `webhook-id`, `webhook-timestamp`, `w
 - If the endpoint keeps failing for at least an hour (20 or more failures since the last successful delivery), the subscription is suspended. Fix the endpoint, then call `events/subscribe` again to verify it and resume.
 - Events are not guaranteed to arrive in order. Each delivery is sent and retried on its own, so use the body's `timestamp` and the conversation's current state, not arrival order.
 - Missed events are not replayed. After downtime, use `list-conversations` to catch up.
-- Disconnecting the Chatway connection or removing the permission stops delivery immediately; removing an inbox from the connection stops events for that inbox. Restoring the permission or inbox resumes delivery only while the subscription has not expired (`refreshBefore`); after a disconnect or an expiry, subscribe again.
+- Turning off **Receive real-time events**, removing an inbox, or disconnecting stops delivery for that scope immediately, including queued retries. Turning off the permission or disconnecting also ends the subscriptions; removing an inbox stops only that inbox, and adding it back resumes it. Turning a removed permission back on, or reconnecting, does not resume old subscriptions: subscribe again.
+
+## Test live updates
+
+1. Ask the assistant:
+
+   ```
+   Subscribe to message.received. Reply "Live updates are working" once, only when a visitor sends the exact message "Testing". Tell me when you're ready, then stop the test after replying.
+   ```
+
+2. Once it confirms it's ready, send **Testing** through your own Chatway widget.
+3. If **Live updates are working** appears in the widget, the test passed.
+
+## Troubleshooting by stage
+
+| Stage | What the user sees | Fix |
+| --- | --- | --- |
+| Subscription setup failed | Assistant reports an error; status stays Setup required | ChatGPT: use a Work chat or a dot. OpenClaw: enable `mcp-events` and restart. Check the permission is on. |
+| Callback verification failed | Needs attention: "Couldn't verify the callback" | OpenClaw: `callbackOrigin` must be public HTTPS with no path; the proxy must expose only `/plugins/mcp-events/callback/`. |
+| Event delivery failed | Needs attention: "Last delivery failed" + error | Check the assistant is connected and reachable; ask it to subscribe again if the subscription expired. |
+| Delivered but no action | Delivered, no Action verified | Check the assistant's workflow and approval prompts. Ask for an action in Chatway, not "notify me". Run the test. |
 
 ## Connection and safety rules
 
