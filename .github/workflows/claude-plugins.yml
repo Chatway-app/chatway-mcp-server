@@ -24,3 +24,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: woocommerce
+
+  shopify:
+    needs: woocommerce
+    if: ${{ !cancelled() }} # build this one even when another plugin fails
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: shopify
