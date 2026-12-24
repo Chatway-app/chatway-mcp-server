@@ -29,21 +29,50 @@ Chatway's built-in AI can answer questions about products, orders and carts when
 
 ## Actions Claude can take
 
-The plugin connects Claude to your Chatway account. With the permissions you grant, Claude can:
+The plugin connects Claude to your Chatway account through the Chatway MCP server. Besides reading your inbox, its tools can send messages to customers, publish and delete Help Center content, and change conversations and customer details. Most tools appear only if you grant their permission when you connect.
 
-- **Send messages to customers:** replies in any connected channel, and approved WhatsApp templates. A sent message can't be unsent.
-- **Change conversations:** assign or unassign teammates, resolve, reopen, mark as unread, and request a human handoff.
-- **Change customer details:** add internal notes, and add, change or remove tags and custom data.
-- **Change your Help Center:** create, edit, publish, unpublish and delete articles and categories. Publishing makes them public, and deleting removes them.
-- **Send feedback to Chatway:** see below.
+**These run as soon as Claude calls them.** Chatway doesn't ask you to confirm. Claude may ask first, depending on your Claude settings, and the skills in this plugin tell Claude to show you a reply or change before making it.
 
-Chatway asks for your approval before it publishes, unpublishes or deletes Help Center content, edits a published article, or assigns, resolves or reopens several conversations at once. The skills in this plugin also tell Claude to show you a reply or change before making it.
+| Tool | What it does |
+| --- | --- |
+| `send-message` | Sends a reply to a customer on website live chat, WhatsApp, Messenger, Instagram or email. It can't be unsent. |
+| `send-whatsapp-template` | Sends an approved WhatsApp template to a customer. It can't be unsent. |
+| `assign-conversation` | Assigns one conversation to a teammate, or removes them from it. |
+| `resolve-conversation` | Marks one conversation as resolved. |
+| `unresolve-conversation` | Reopens one conversation. |
+| `mark-conversation-unread` | Marks a conversation as unread for your teammates. |
+| `handoff-to-human` | Requests a human for a conversation and stops AI replies while the handoff is active. |
+| `add-note` | Adds an internal note that customers can't see. |
+| `add-tag` | Adds a tag to a customer, and creates the tag if it doesn't exist. |
+| `remove-tag` | Removes a tag from a customer. |
+| `add-custom-data` | Adds a custom field value to a customer. |
+| `update-custom-data` | Changes a customer's custom field value. |
+| `remove-custom-data` | Deletes a customer's custom field value. |
+| `create-help-center-article` | Creates a draft Help Center article. |
+| `create-help-center-category` | Creates a hidden Help Center category. |
+| `update-help-center-article` | Edits or moves an article that isn't published. |
+| `update-help-center-category` | Renames or reorders a category. |
 
-Claude can't make payments, change who has access to your Chatway account, or delete conversations.
+**These need your approval first.** The first call changes nothing and returns a confirmation for Claude to show you.
+
+| Tool | What it does |
+| --- | --- |
+| `publish-help-center-article` | Makes an article public. |
+| `unpublish-help-center-article` | Takes an article off your public Help Center. |
+| `delete-help-center-article` | Deletes an article. |
+| `publish-help-center-category` | Makes a category public. |
+| `unpublish-help-center-category` | Hides a category from your public Help Center. |
+| `delete-help-center-category` | Deletes an empty category. |
+| `update-help-center-article` | Edits a published article. The change is public immediately. |
+| `update-help-center-category` | Renames a category that has published articles. |
+| `assign-conversation`, `resolve-conversation`, `unresolve-conversation` | Changes more than one conversation at once. |
+| `send-feedback` | Emails a short problem report to the Chatway team. See below. |
+
+No tool can make payments, change who has access to your Chatway account, or delete conversations.
 
 ### Feedback to the Chatway team
 
-If a Chatway tool fails, Claude can offer to email a short problem report to the Chatway team, so we can fix it. Claude shows you the full report first, and nothing is sent until you approve it. The report has the problem description, your account email, your website domains and platforms, and the name of the AI app you use. It must not include customer messages, conversation summaries, customer data or passwords.
+If a Chatway tool fails, Claude can offer to email a short problem report to the Chatway team, so we can fix it. Claude shows you the full report first, and nothing is sent until you approve it. The report has only the problem description and the name of the AI app you use. Your account email and websites are not included. It must not include customer messages, conversation summaries, customer data or passwords.
 
 ## What's included
 
