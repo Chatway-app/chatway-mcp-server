@@ -1,7 +1,7 @@
 {
   "name": "chatway",
-  "displayName": "Omnichannel Customer Support - Chatway",
-  "version": "1.3.8",
+  "displayName": "Customer Support, Helpdesk, Chatbot & AI Chat by Chatway",
+  "version": "1.3.9",
   "description": "Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI to answer questions from your knowledge base, prioritize and assign tickets, hand off to human agents and analyze support trends. Chatway also offers a built-in AI chatbot, automations and native mobile apps. Works with Shopify, WordPress, Wix and any website. Learn more at https://chatway.app",
   "author": {
     "name": "Chatway",
