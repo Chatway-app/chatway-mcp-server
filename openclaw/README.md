@@ -66,7 +66,39 @@ Chatway publishes the tools allowed by the permissions selected during OAuth. Th
 6. Start with read permissions, then enable only the write permissions you need.
 7. Choose the Chatway agent that replies and actions should be attributed to.
 
+To connect without the plugin, add Chatway as a Streamable HTTP MCP server to your OpenClaw config:
+
+```json
+{ "mcp": { "servers": { "chatway": { "transport": "streamable-http", "url": "https://mcp.chatway.app/mcp", "auth": "oauth" } } } }
+```
+
+Restart OpenClaw, then sign in with `openclaw mcp login chatway` and select the inboxes you want to share. Try asking: "Show me my unresolved conversations."
+
 No API key, client ID, or client secret is required. Authentication uses Chatway OAuth with PKCE and dynamic client registration through `https://mcp.chatway.app/mcp`.
+
+## Live updates
+
+To automate replies, enable Receive real-time events and create an event-triggered workflow in a supported assistant.
+
+1. In Chatway, turn on **Receive real-time events** for the OpenClaw connection.
+2. Enable OpenClaw's bundled `mcp-events` plugin (off by default) with a **public HTTPS** `callbackOrigin` that has no path. If you use a reverse proxy, expose only `/plugins/mcp-events/callback/`, not the whole Gateway. Then restart OpenClaw:
+
+   ```json
+   { "plugins": { "entries": { "mcp-events": { "enabled": true, "config": { "callbackOrigin": "https://your-openclaw-domain.com" } } } } }
+   ```
+
+3. Ask OpenClaw: "Create an automation that runs on Chatway's message.received event and replies to the visitor with 'Thanks! We'll get back to you shortly.'" See the [OpenClaw guide](https://docs.openclaw.ai/automation/mcp-events).
+
+### Test live updates
+
+1. Ask the assistant:
+
+   ```
+   Subscribe to message.received. Reply "Live updates are working" once, only when a visitor sends the exact message "Testing". Tell me when you're ready, then stop the test after replying.
+   ```
+
+2. Once it confirms it's ready, send **Testing** through your own Chatway widget.
+3. If **Live updates are working** appears in the widget, the test passed.
 
 ## Safety and permissions
 
