@@ -1,0 +1,49 @@
+{
+  "name": "chatway-wordpress",
+  "displayName": "WordPress Customer Support & Live Chat by Chatway",
+  "version": "1.0.0",
+  "description": "Manage WordPress customer support and live chat with AI. Find out why the Chatway widget is missing or not working on a WordPress page, turn visitor-reported bugs into developer-ready reports, spot problems repeated across your WordPress sites and draft replies from your knowledge base. Works with your Chatway inbox and public pages. No WordPress admin access required. Learn more at https://chatway.app",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "documentationUrl": "https://chatway.app/help/chatway-for-wordpress",
+  "supportUrl": "https://chatway.app/contact-us",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://chatway.app/privacy-policy",
+  "termsOfServiceUrl": "https://chatway.app/terms-of-service",
+  "keywords": [
+    "wordpress",
+    "wordpress-live-chat",
+    "wordpress-customer-support",
+    "wordpress-chatbot",
+    "wordpress-helpdesk",
+    "wordpress-chat",
+    "wordpress-troubleshooting",
+    "wordpress-support",
+    "wordpress-plugin",
+    "wordpress-agency",
+    "live-chat-widget",
+    "website-live-chat",
+    "ai-customer-support",
+    "customer-support",
+    "live-chat",
+    "helpdesk",
+    "shared-inbox",
+    "support-tickets",
+    "bug-reports",
+    "knowledge-base",
+    "support-triage",
+    "chatway"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support"
+  }
+}

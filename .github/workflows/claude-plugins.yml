@@ -33,3 +33,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: shopify
+
+  wordpress:
+    needs: shopify
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: wordpress
