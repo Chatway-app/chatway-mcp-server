@@ -42,3 +42,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: wordpress
+
+  whatsapp-business:
+    needs: wordpress
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: whatsapp-business

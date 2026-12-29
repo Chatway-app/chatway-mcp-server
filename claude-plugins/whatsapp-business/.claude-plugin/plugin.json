@@ -1,0 +1,47 @@
+{
+  "name": "chatway-whatsapp-business",
+  "displayName": "WhatsApp Business Customer Support by Chatway",
+  "version": "1.0.0",
+  "description": "Manage WhatsApp Business customer support with a shared team inbox and AI. See which WhatsApp chats need a reply, check if a normal reply is still allowed, choose and preview approved templates, and find out why a message wasn't delivered. Works with WhatsApp Business numbers connected to Chatway. Learn more at https://chatway.app",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "documentationUrl": "https://chatway.app/help/getting-started/how-to-integrate-whatsapp-to-chatway",
+  "supportUrl": "https://chatway.app/contact-us",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://chatway.app/privacy-policy",
+  "termsOfServiceUrl": "https://chatway.app/terms-of-service",
+  "keywords": [
+    "whatsapp-business",
+    "whatsapp",
+    "whatsapp-customer-support",
+    "whatsapp-shared-inbox",
+    "whatsapp-team-inbox",
+    "whatsapp-crm",
+    "whatsapp-customer-service",
+    "whatsapp-ai-chatbot",
+    "whatsapp-messaging",
+    "whatsapp-templates",
+    "message-templates",
+    "message-delivery",
+    "ai-customer-support",
+    "customer-support",
+    "live-chat",
+    "helpdesk",
+    "shared-inbox",
+    "knowledge-base",
+    "support-triage",
+    "chatway"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support"
+  }
+}
