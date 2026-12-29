@@ -17,7 +17,7 @@ rules/chatway.md                     Grok Build desktop rule loaded by the plugi
 plugin.json                          Hermes Agent plugin manifest (Agent Plugins v1; marks the server untrusted)
 mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
-claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/, shopify/ or wordpress/ (skills, .mcp.json and LICENSE are generated)
+claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/, shopify/, wordpress/ or whatsapp-business/ (skills, .mcp.json and LICENSE are generated)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 platform-skills/<platform>/          Skills used only by that platform's Claude plugin, and its list of shared skills
 scripts/build-claude-plugin.sh       Builds and validates a claude-plugins/<platform>/ bundle
@@ -186,17 +186,18 @@ To test locally before merging:
 claude plugin validate claude
 ```
 
-## Platform Claude plugins (WooCommerce, Shopify, WordPress)
+## Platform Claude plugins (WooCommerce, Shopify, WordPress, WhatsApp Business)
 
 Each folder in `claude-plugins/` is a separate plugin:
 
 - `claude-plugins/woocommerce/`: **WooCommerce Customer Support by Chatway**
 - `claude-plugins/shopify/`: **Shopify Customer Support by Chatway**
 - `claude-plugins/wordpress/`: **WordPress Customer Support & Live Chat by Chatway**
+- `claude-plugins/whatsapp-business/`: **WhatsApp Business Customer Support by Chatway**
 
 Each one is submitted on its own at [claude.ai/directory/manage](https://claude.ai/directory/manage)
 from its folder, and uses the same MCP server and OAuth as `claude/`. Below, `<platform>` is
-`woocommerce`, `shopify` or `wordpress`.
+`woocommerce`, `shopify`, `wordpress` or `whatsapp-business`.
 
 | To change | Edit |
 |---|---|
