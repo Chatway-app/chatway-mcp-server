@@ -1,22 +1,30 @@
 # WordPress Customer Support & Live Chat by Chatway
 
-Find out why the chat widget isn't working on your WordPress site, turn visitor complaints into reports your developer can act on, and handle customer conversations in Claude with [Chatway](https://chatway.app).
+WordPress Customer Support & Live Chat by Chatway helps teams manage WordPress live chat, customer support and helpdesk tickets with AI.
 
-Chatway brings website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs, and email together in one shared inbox.
+With Claude, you can:
 
-With the permissions you grant, Claude can also send messages to customers, change conversations and customer details, and create, publish and delete Help Center content. See [Actions Claude can take](#actions-claude-can-take).
+- Diagnose Chatway widget installation issues on WordPress sites and get actionable troubleshooting steps.
+- Detect missing, duplicated or delayed widget scripts.
+- Turn visitor-reported bugs into developer-ready reports with reproduction steps.
+- Identify recurring issues across multiple WordPress websites.
+- Search your knowledge base, summarize conversations and draft or send personalized customer replies, including approved WhatsApp templates.
+- Assign or unassign conversations, mark them unread, resolve or reopen them individually or in bulk, add internal notes and request human handoff.
+- Add, update or remove customer tags and custom data.
+- Create, edit, publish, unpublish and delete Help Center articles and categories.
+- Email technical feedback to Chatway after explicit approval.
+
+Chatway also offers a shared inbox for website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email, with a built-in AI chatbot, automations and mobile apps.
+
+Connect your existing Chatway account or create a free account during setup. Publishing or deleting Help Center content and other confirmation-required actions need explicit approval. Other authorized actions may run immediately.
+
+This plugin cannot access WordPress admin, modify plugins, make payments, change account access or delete customer conversations.
+
+Learn more at https://chatway.app
 
 ## Try this first
 
 > Check whether Chatway is working on my WordPress site. Summarize repeated widget installation problems and prepare a developer-ready report with reproduction steps.
-
-## What you can do
-
-- **WordPress widget check:** Give Claude a page on your site. It checks whether the Chatway code is there, missing, added twice, held back by an optimization or cookie-consent tool, or from another account, and gives you the WordPress steps to fix it.
-- **Developer reports:** Group what visitors reported by symptom and page, with device, browser, steps to reproduce and conversation links. Suspected causes are marked as unconfirmed.
-- **Several WordPress sites:** See which problems are on one site and which are on many, with each site's conversations kept separate.
-- **Site setup:** Install the Chatway WordPress plugin, then confirm in stages that the code is there, the widget shows and messages arrive.
-- **Everyday support:** Triage unresolved conversations, review a customer's history, draft replies from your knowledge base and find recurring questions.
 
 ## How the WordPress check works
 
@@ -108,6 +116,8 @@ The plugin contains only instructions and the MCP connection. It runs no scripts
 Feature availability depends on your Chatway plan and the permissions granted to Claude.
 
 ## Support and privacy
+
+Chatway does not collect Claude’s own conversation history. Approved internal notes are saved only in your Chatway inbox. Technical feedback is sent only after explicit user approval and must not contain customer data or conversation content.
 
 - Guides: [Chatway for WordPress](https://chatway.app/help/chatway-for-wordpress)
 - Support: [contact@chatway.app](mailto:contact@chatway.app)
