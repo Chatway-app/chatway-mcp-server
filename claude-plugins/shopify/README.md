@@ -42,6 +42,7 @@ The plugin connects Claude to your Chatway account through the Chatway MCP serve
 | `resolve-conversation` | Marks one conversation as resolved. |
 | `unresolve-conversation` | Reopens one conversation. |
 | `mark-conversation-unread` | Marks a conversation as unread for your teammates. |
+| `set-agent-online-status` | Sets the connection's Send Replies as agent online or offline. |
 | `handoff-to-human` | Requests a human for a conversation and stops AI replies while the handoff is active. |
 | `add-note` | Adds an internal note that customers can't see. |
 | `add-tag` | Adds a tag to a customer, and creates the tag if it doesn't exist. |
