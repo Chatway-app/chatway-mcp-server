@@ -36,7 +36,9 @@ Two read-only tools were made for Facebook Pages. Neither sends or changes anyth
 | `check-messenger-pages` | Asks Facebook whether Chatway still has access to each Page and receives its messages, and says how to fix a problem. Lists the chats waiting on each Page, who has them and how long a reply is still possible. |
 | `check-messenger-reply` | For one chat: the Page it belongs to, whether a reply can be sent now, whether Facebook accepted the last reply and why not, which ad, product, link or earlier message the customer refers to, and customers with the same name on your other Pages. It can also check that a draft isn't too long for Messenger. |
 
-Facebook accepts a reply for 24 hours after the customer's last message. After that, a person can still answer the customer's question for up to 7 days. The tools tell you which of the two applies, and when it ends.
+Claude can send a reply, after your approval, for 24 hours after the customer's last message. From then until 7 days, Facebook only allows a reply that a person sends. Claude only prepares a draft, and a teammate sends it from the Chatway inbox. Chatway enforces this: `send-message` returns an error after 24 hours. The tools tell you which of the two applies, and when it ends.
+
+The waiting list covers unresolved chats with activity in the last 30 days, up to 500. A chat stays on it when Facebook refused the last reply or only a part of it was sent.
 
 Each Page is kept apart. Facebook gives a customer a different ID on every Page, so two chats with the same name are shown as a possible match, never as the same person.
 
@@ -46,7 +48,8 @@ If Facebook doesn't answer, the result says "unknown" instead of guessing. Messa
 
 - It doesn't describe photos, videos, posts or links. It gives you the link, or suggests a question for the customer.
 - It doesn't always know which ad a chat came from. Facebook only shares this for some Pages and messages.
-- It can't reply more than 7 days after the customer's last message.
+- It doesn't send Messenger replies more than 24 hours after the customer's last message. It drafts them for a teammate to send. After 7 days, Facebook doesn't deliver a reply.
+- It doesn't list chats without activity in the last 30 days.
 - It doesn't see replies sent in the Messenger app or Meta Business Suite, or whether the customer read a message.
 - It can't connect or repair a Facebook Page. You do that in Chatway.
 - Replies and notes stay drafts until you approve them.
@@ -59,7 +62,7 @@ The plugin connects Claude to your Chatway account through the Chatway MCP serve
 
 | Tool | What it does |
 | --- | --- |
-| `send-message` | Sends a reply to a customer on website live chat, WhatsApp, Messenger, Instagram or email. It can't be unsent. |
+| `send-message` | Sends a reply to a customer on website live chat, WhatsApp, Messenger, Instagram or email. On Messenger, only within 24 hours of the customer's last message. It can't be unsent. |
 | `send-whatsapp-template` | Sends an approved WhatsApp template to a customer. It can't be unsent. |
 | `assign-conversation` | Assigns one conversation to a teammate, or removes them from it. |
 | `resolve-conversation` | Marks one conversation as resolved. |

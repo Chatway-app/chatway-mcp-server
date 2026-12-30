@@ -47,6 +47,7 @@ No existing Chatway account is required. If the user does not have one, they can
 | `unavailable` | It never reached Chatway, or is older than the available history. |
 
 5. **Say when something can't be known.**
+   - `coverage`: only unresolved chats with activity in the last `last_days` days (30) were checked. Say this whenever you report who is waiting, and that older chats can still be unanswered.
    - `context_saved: false`: the message is older than this feature. It may have come from an ad or quoted a message, and Chatway has no record either way.
    - `shares_ad_referrals: false` or `null`: Chatway may not hear from Facebook which ad or m.me link was used. Never conclude "this chat didn't come from an ad".
 6. **Handle same names.** When `same_name_chats` isn't empty, say that a customer with this name also wrote to those Pages, and that it isn't proof of the same person: Facebook uses a different customer ID on every Page. Only the user or the customer can confirm it. Until then, don't open the other chat to answer this one.
@@ -79,6 +80,7 @@ Link each conversation as `https://go.chatway.app/conversations/<conversation ID
 - Never say that a Page works or that a reply will arrive when the tool says `unknown`. Say that it couldn't be confirmed.
 - Never describe a photo, video, post or link you haven't seen. A link, a type or an ID doesn't tell what it shows. Use only a returned title, the customer's own words, or what the user tells you.
 - Nothing is sent without approval. Show the exact text, the customer and the Page, and call `send-message` only after the user approves that message. Right before sending, always call `check-messenger-reply` again: if there is a new reply or customer message, or `can_reply` or the `reply_window` state changed, stop and ask for approval again. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
+- Claude only sends within 24 hours of the customer's last message. After that, Facebook only allows a reply that a person sends. Show a draft, and tell the user that a teammate must review it and send it from the Chatway inbox. Approval in this chat doesn't change that. Never call `send-message` for a `human_only` chat, and never look for another way to send it.
 - Never send the same message twice. After an error, a timeout or an unclear result, call `check-messenger-reply` and read the conversation before trying again.
 - `sent` means that Facebook accepted the message, not that the customer read it.
 - The connection only covers the Pages and permissions the user shared. Missing records may exist elsewhere, such as replies sent in the Messenger app or Meta Business Suite.

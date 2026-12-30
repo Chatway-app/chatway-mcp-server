@@ -33,7 +33,7 @@ Even when the user says "give it to Sara", don't call `add-note` or `assign-conv
    - `assigned_to` shows who has the chat now. Don't move a chat away from someone without saying so.
    - Chatway has no list of which team owns which Page. Suggest a person only when the user named them, gave a rule, or they already have this Page's chats, and say which of these it is.
    - Otherwise show the teammates from `list-agents` and ask who owns the Page.
-6. **Set the deadline** from `reply_window`. `open` chats that end soon come first, then `human_only`. For `closed` chats, the next step isn't a reply: wait for the customer, use another channel they agreed to, or resolve the chat.
+6. **Set the deadline** from `reply_window`. `open` chats that end soon come first, then `human_only`, where the owner must send the reply from the Chatway inbox. For `closed` chats, the next step isn't a reply: wait for the customer, use another channel they agreed to, or resolve the chat.
 7. **Look for what comes back.** Group the questions per Page, with the number of chats and one example each. Call something recurring only from three chats on, and say how many chats you read. Suggest a knowledge base answer when there is none. Don't mix Pages: a problem of one shop isn't a problem of the other.
 8. **Get approval, then hand off:** add the text with `add-note`, then assign with `assign-conversation`. Use `handoff-to-human` only when a Chatway AI agent is handling the chat and a person should take over. Add tags only if the user asks.
 9. **Report what was done**, and what wasn't.
@@ -44,8 +44,8 @@ Even when the user says "give it to Sara", don't call `add-note` or `assign-conv
 Messenger handoff: <customer name> on <Page name>
 Question: <what they need> - "<their words>"
 Refers to: <ad / product / link / earlier message / not known>
-Can we reply: <yes / no / not confirmed>, until <time, or closed>
-Last reply: <none / accepted by Facebook / failed, with the reason>
+Can we reply: <yes / only a teammate, from the Chatway inbox / no / not confirmed>, until <time, or closed>
+Last reply: <none / accepted by Facebook / only partly sent, with what is missing / failed, with the reason>
 Answer: <answer and source, or not in the knowledge base>
 Next step: <one action>
 Owner: <teammate, or to be decided>
@@ -58,10 +58,10 @@ Keep it under 12 lines. The customer can't see notes, but teammates can: leave o
 For a whole Page, or when a Page has a problem:
 
 1. Page and connection state, with the fix and who can do it
-2. Chats waiting: total, not assigned, and which ones run out of time first
+2. Chats waiting in the last 30 days: total, not assigned, and which ones run out of time first
 3. Chats to answer first, with owner and deadline
 4. Questions that come back, with the number of chats
-5. What couldn't be checked
+5. What couldn't be checked, and that only chats from the last 30 days were checked
 
 ## Suggested output
 
@@ -71,6 +71,7 @@ Give the whole handoff in the answer itself. Don't end with a line that you are 
 2. One section per Page, never mixed
 3. The handoff text for each chat, with its conversation link `https://go.chatway.app/conversations/<conversation ID>`
 4. The suggested owner and why, or a question about who owns the Page
+5. One line saying that only chats from the last 30 days were checked
 
 ## Example prompts
 
@@ -87,6 +88,7 @@ Give the whole handoff in the answer itself. Don't end with a line that you are 
 - Never say that a Page works or that a reply will arrive when the tool says `unknown`. Say that it couldn't be confirmed.
 - Never describe a photo, video, post or link you haven't seen. A link, a type or an ID doesn't tell what it shows. Use only a returned title, the customer's own words, or what the user tells you.
 - Nothing is sent without approval. Show the exact text, the customer and the Page, and call `send-message` only after the user approves that message. Right before sending, always call `check-messenger-reply` again: if there is a new reply or customer message, or `can_reply` or the `reply_window` state changed, stop and ask for approval again. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
+- Claude only sends within 24 hours of the customer's last message. After that, Facebook only allows a reply that a person sends. Show a draft, and tell the user that a teammate must review it and send it from the Chatway inbox. Approval in this chat doesn't change that. Never call `send-message` for a `human_only` chat, and never look for another way to send it.
 - Never send the same message twice. After an error, a timeout or an unclear result, call `check-messenger-reply` and read the conversation before trying again.
 - `sent` means that Facebook accepted the message, not that the customer read it.
 - The connection only covers the Pages and permissions the user shared. Missing records may exist elsewhere, such as replies sent in the Messenger app or Meta Business Suite.
