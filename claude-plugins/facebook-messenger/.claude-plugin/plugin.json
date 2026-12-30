@@ -1,0 +1,47 @@
+{
+  "name": "chatway-facebook-messenger",
+  "displayName": "Facebook Messenger Customer Support by Chatway",
+  "version": "1.0.0",
+  "description": "Manage Facebook Messenger customer support for your business Pages with AI and a shared team inbox. Check each Page's connection, see who is waiting and whether you can still reply, find out why a reply failed, and hand chats to the right team. Learn more at https://chatway.app",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "documentationUrl": "https://chatway.app/help/getting-started/how-to-integrate-facebook-messenger-to-chatway",
+  "supportUrl": "https://chatway.app/contact-us",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://chatway.app/privacy-policy",
+  "termsOfServiceUrl": "https://chatway.app/terms-of-service",
+  "keywords": [
+    "facebook-messenger",
+    "messenger",
+    "facebook-messenger-customer-support",
+    "messenger-shared-inbox",
+    "facebook-page-inbox",
+    "facebook-customer-service",
+    "messenger-ai-chatbot",
+    "facebook-page-messages",
+    "facebook-pages",
+    "business-messaging",
+    "social-media-customer-support",
+    "team-handoff",
+    "ai-customer-support",
+    "customer-support",
+    "live-chat",
+    "helpdesk",
+    "shared-inbox",
+    "knowledge-base",
+    "support-triage",
+    "chatway"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support"
+  }
+}
