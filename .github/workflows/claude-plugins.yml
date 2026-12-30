@@ -60,3 +60,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: instagram-dms
+
+  facebook-messenger:
+    needs: instagram-dms
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: facebook-messenger
