@@ -55,7 +55,8 @@ Each mailbox is kept apart. Claude only sees the mailboxes you share with it, an
 - It doesn't know the recipients, skipped files and threads of older emails, from before Chatway saved these details. It says "unknown" for those.
 - It doesn't list conversations without activity in the last 30 days.
 - It can't connect or repair a mailbox. You do that in Chatway.
-- Replies and notes stay drafts until you approve them.
+- It doesn't get around Chatway's anti-spam rules. A reply they hold back needs a teammate's review in Chatway.
+- Replies and notes stay drafts until you approve them. If someone answers in the same thread before a reply is sent, Claude asks you again.
 
 ## Actions Claude can take
 

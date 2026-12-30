@@ -21,7 +21,7 @@ No existing Chatway account is required. If the user does not have one, they can
 
 ## Before every send
 
-Even when the user says "reply to Maria and tell her…", first call `check-email-thread`, then show the exact text, the address it goes to and the mailbox, and wait for a yes. The user's request says what to write, but they haven't seen the final email or who gets it.
+Even when the user says "reply to Maria and tell her…", first call `check-email-thread`, then show the exact text, the address it goes to and the mailbox, and wait for a yes. The user's request says what to write, but they haven't seen the final email or who gets it. Your last message must contain the full draft: never end with a line that you are preparing it.
 
 ## Workflow
 
@@ -42,13 +42,19 @@ Even when the user says "reply to Maria and tell her…", first call `check-emai
    - When the request came from someone else in the thread, answer that person's conversation, not this one.
 5. **Follow `can_reply`:**
    - `yes`: draft a reply. It can be sent after approval.
-   - `no`: explain each reason with `blocks: true` and its `fix`. When only the text is the problem (`blocked_phrase`), change the text.
+   - `no`: explain each reason with `blocks: true` and its `fix`. For `blocked_content` and `waiting_reply_blocked`, don't offer another wording: a teammate must review the reply in Chatway.
    - `unknown`: say what couldn't be confirmed. You may draft, but don't suggest that it will go out.
 6. **Settle what is open** with the `chatway-email-threads` skill when the thread is long. Answer every open question, or say which one the user must decide.
 7. **Write the email:** in the customer's language, with the answer first. Don't repeat the quoted text. Take facts from `search-knowledge-base`, the conversation or the user, and mark gaps as `[to confirm]`. Don't promise a date or refund the user hasn't given. Write "I can't open the file" as a question to the customer, not as a claim that it was forwarded.
-8. **Check the draft** by calling `check-email-thread` with `draft`. It finds a similar earlier reply and phrases that Chatway doesn't email.
+8. **Check the draft** by calling `check-email-thread` with `draft`. It finds a similar earlier reply, and tells you when Chatway's anti-spam rules would hold the draft back.
 9. **Show the draft** with the address, the mailbox and who gets no copy, and ask for approval.
-10. **Check again, then send once.** After the user approves, always call `check-email-thread` right before `send-message`, even when the approval came seconds later. Stop, don't send, and tell the user what changed when there is a new reply, a new customer email, another recipient or another `can_reply`. Then show the draft again and wait for a new approval. When nothing changed, call `send-message` one time.
+10. **Check again, then send once.** After the user approves, always call `check-email-thread` right before `send-message`, even when the approval came seconds later. Compare it with the check the user approved. Stop, don't send, and tell the user what changed when:
+    - this conversation has a new reply or a new customer email
+    - `possible_duplicates` has a new entry
+    - `related_conversations` has a new conversation, or one of them has another `last_reply_at`, `waiting_for_reply` or `is_resolved`. A teammate may have answered another person in the same thread: read that reply with `check-email-thread`.
+    - `can_reply` or `reply_goes_to` is different
+
+    Then show the draft again, updated if needed, and wait for a new approval. When nothing changed, call `send-message` one time.
 11. **Report the result.** Chatway emails replies a few minutes later, and puts all waiting replies in one email. Say "it's on its way out", not "delivered". To check, call `check-email-thread` later and read `send_status`:
     - `waiting_to_send`: goes out within minutes.
     - `handed_to_mail_server`: Chatway passed it on. Nobody knows whether it arrived.
@@ -64,8 +70,8 @@ Even when the user says "reply to Maria and tell her…", first call `check-emai
 | `already_replied` | The last email was already answered. |
 | `reply_waiting_to_send` | A reply is already written and goes out within minutes. |
 | `last_reply_not_sent` | The last reply never went out, so the customer still waits. |
-| `blocked_phrase` | Chatway doesn't email this phrase, to stop scams. Use other words. |
-| `waiting_reply_has_blocked_phrase` | A waiting reply has such a phrase and holds back new replies too. A teammate must edit or delete it first. |
+| `blocked_content` | Chatway's anti-spam rules hold this draft back. A teammate must review it in Chatway. |
+| `waiting_reply_blocked` | An unsent reply is held back by the anti-spam rules, and new replies too. A teammate must review it first. |
 | `customer_unsubscribed` | The customer unsubscribed, so replies aren't emailed. |
 | `customer_address_blocked` | Earlier emails bounced or were reported as spam. Ask for another address. |
 | `no_customer_address` | The contact has no email address. |
@@ -99,7 +105,8 @@ Give the complete result in your last message. The user can't see your notes or 
 - Never invent email details. To, CC, threads and skipped files come only from the tools. When `details_saved` or `all_known` is false, say that they aren't known. The same subject or name doesn't prove that two emails belong together.
 - Never say that an email was delivered, received, opened or read. `handed_to_mail_server` only means that Chatway passed it on for sending.
 - Never describe a file you haven't seen, and never offer to forward or attach one. Files in `missing_attachments` can't be opened by anyone in Chatway.
-- Nothing is sent without approval. Show the exact text, the customer's address and the mailbox, and call `send-message` only after the user approves that message. Right before sending, always call `check-email-thread` again. If there is a new reply or customer email, or `can_reply` or the recipient changed, stop and ask for approval again. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
+- Nothing is sent without approval. Show the exact text, the customer's address and the mailbox, and call `send-message` only after the user approves that message. Right before sending, always call `check-email-thread` again. Compare it with the check the user approved: a new reply or customer email, a new or changed entry in `possible_duplicates` or `related_conversations`, or another `can_reply` or recipient means stop and ask for approval again. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
+- When a reply is held back by Chatway's anti-spam rules, stop. Never reword it, split it or send it another way to get around them, and don't guess which words caused it. A teammate must review it in Chatway.
 - Never send the same reply twice. After an error, a timeout or an unclear result, call `check-email-thread` and read the conversation before trying again.
 - The connection only covers the mailboxes and permissions the user shared. Replies sent from Gmail, Outlook or another email app aren't visible.
 - Read tool schemas instead of guessing parameters. If a tool is missing, say so instead of pretending it ran.
