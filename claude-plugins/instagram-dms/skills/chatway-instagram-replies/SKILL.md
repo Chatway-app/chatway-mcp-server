@@ -40,7 +40,12 @@ Even when the user says "reply to Maria and tell her…", first call `check-inst
 6. **Write for a DM:** short, in the customer's language, one topic, plain text without headings or tables. Take facts such as prices, sizes, stock and policies from `search-knowledge-base`, the conversation or the user. When there is no source, say that a teammate will confirm, or ask the user.
 7. **Check the length** by calling `check-instagram-dm` with `draft`. When `fits` is false, shorten it. Don't split it into several messages unless the user wants that.
 8. **Show the draft** with the customer, the Instagram account and the time left, and ask for approval.
-9. **Send once.** If more than a few minutes passed, check again: the window may have closed, or a teammate may have answered. Then call `send-message` one time.
+9. **Check again, then send once.** After the user approves, always call `check-instagram-dm` right before `send-message`, even when the approval came seconds later. Compare it with the check the draft was based on. Stop, don't send, and tell the user what changed when:
+   - a teammate replied: `last_reply` is new or different
+   - the customer wrote again: `messages` has a newer message
+   - the reply can't be sent anymore, or that became uncertain: `can_reply` changed
+
+   Then show the draft again, updated if needed, and wait for a new approval. When nothing changed, call `send-message` one time.
 
 ## Reasons in plain words
 
@@ -79,7 +84,7 @@ If the user asks for an account that isn't listed at all, it's not connected or 
 - Only work in existing Instagram DM conversations. Chatway MCP can't read personal Instagram accounts, look up profiles or followers, read or answer public comments, or publish posts and stories. Never start unsolicited outreach.
 - Don't run campaigns. If the user asks to message all or many customers, or to promote something to people who didn't ask, say that this plugin only answers existing conversations, and stop there: don't list who could be messaged or prepare the messages one by one. Offer to find the customers who are waiting for an answer.
 - Never describe a story, post, photo or video you haven't seen. A link, a type or an ID doesn't tell what it shows. Use only a returned caption, the customer's own words, or what the user tells you.
-- Nothing is sent without approval. Show the exact text, the customer and the Instagram account, and call `send-message` only after the user approves that message. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
+- Nothing is sent without approval. Show the exact text, the customer and the Instagram account, and call `send-message` only after the user approves that message. Right before sending, always call `check-instagram-dm` again: if there is a new reply or customer message, or `can_reply` changed, stop and ask for approval again. Notes, tags, custom data, assignments, resolving and handoffs also need approval first.
 - Never send the same message twice. After an error, a timeout or an unclear result, read the conversation before trying again.
 - A sent message means Chatway accepted it. Chatway doesn't know whether Instagram delivered it or the customer read it, so never say so.
 - The connection only covers the accounts and permissions the user shared. Missing records may exist elsewhere, such as replies sent in the Instagram app.
