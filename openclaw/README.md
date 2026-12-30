@@ -28,6 +28,7 @@ Chatway publishes the tools allowed by the permissions selected during OAuth. Th
 - `assign-conversation`
 - `add-note`
 - `handoff-to-human`
+- `set-agent-online-status`
 
 ### Contacts and organization
 

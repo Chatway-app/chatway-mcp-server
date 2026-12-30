@@ -1,0 +1,35 @@
+name: Claude plugins
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "skills/**"
+      - "platform-skills/**"
+      - "claude-plugins/**"
+      - ".mcp.json"
+      - "LICENSE"
+      - "scripts/build-claude-plugin.sh"
+      - ".github/workflows/build-claude-plugin.yml"
+      - ".github/workflows/claude-plugins.yml"
+
+concurrency:
+  group: claude-plugins-${{ github.ref }}
+
+jobs:
+  # Add one job like this per plugin. Chain them with "needs" so they don't push at the same time.
+  woocommerce:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: woocommerce
+
+  shopify:
+    needs: woocommerce
+    if: ${{ !cancelled() }} # build this one even when another plugin fails
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: shopify
