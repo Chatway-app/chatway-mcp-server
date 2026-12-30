@@ -51,3 +51,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: whatsapp-business
+
+  instagram-dms:
+    needs: whatsapp-business
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: instagram-dms
