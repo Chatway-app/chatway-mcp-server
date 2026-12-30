@@ -1,0 +1,47 @@
+{
+  "name": "chatway-shared-email",
+  "displayName": "Shared Email Inbox & Team Email Management by Chatway",
+  "version": "1.0.0",
+  "description": "Manage shared email inboxes such as support@ and billing@ with your team and AI. See which emails wait for a reply, find open questions and promises in long threads, avoid double replies and wrong recipients, and hand emails to the right teammate. Learn more at https://chatway.app",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "documentationUrl": "https://chatway.app/help/getting-started/how-to-receive-emails-in-your-chatway-app",
+  "supportUrl": "https://chatway.app/contact-us",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://chatway.app/privacy-policy",
+  "termsOfServiceUrl": "https://chatway.app/terms-of-service",
+  "keywords": [
+    "shared-inbox",
+    "shared-email-inbox",
+    "team-inbox",
+    "team-email-management",
+    "collaborative-inbox",
+    "shared-mailbox",
+    "email-collaboration-software",
+    "customer-service-email-management",
+    "email-helpdesk",
+    "email-ticketing",
+    "email-management",
+    "support-email",
+    "email-threads",
+    "team-handoff",
+    "ai-customer-support",
+    "customer-support",
+    "helpdesk",
+    "knowledge-base",
+    "support-triage",
+    "chatway"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "classification": {
+    "object_acted_on": [
+      "email-messages",
+      "tickets-tasks"
+    ],
+    "work_department": "customer-support"
+  }
+}

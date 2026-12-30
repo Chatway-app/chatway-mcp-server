@@ -69,3 +69,12 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: facebook-messenger
+
+  shared-email:
+    needs: facebook-messenger
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-claude-plugin.yml
+    with:
+      platform: shared-email
