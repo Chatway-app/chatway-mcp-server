@@ -1,6 +1,6 @@
 {
   "name": "@chatway/chatway-customer-support",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI customer support for Chatway: answer customers, triage the live chat inbox, search the knowledge base, manage contacts, route conversations, and resolve issues.",
   "type": "module",
   "homepage": "https://chatway.app",
