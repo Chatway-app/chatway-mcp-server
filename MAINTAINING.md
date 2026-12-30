@@ -17,7 +17,7 @@ rules/chatway.md                     Grok Build desktop rule loaded by the plugi
 plugin.json                          Hermes Agent plugin manifest (Agent Plugins v1; marks the server untrusted)
 mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
-claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/, shopify/, wordpress/, whatsapp-business/, instagram-dms/ or facebook-messenger/ (skills, .mcp.json and LICENSE are generated)
+claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/, shopify/, wordpress/, whatsapp-business/, instagram-dms/, facebook-messenger/ or shared-email/ (skills, .mcp.json and LICENSE are generated)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
 platform-skills/<platform>/          Skills used only by that platform's Claude plugin, and its list of shared skills
 scripts/build-claude-plugin.sh       Builds and validates a claude-plugins/<platform>/ bundle
@@ -186,7 +186,7 @@ To test locally before merging:
 claude plugin validate claude
 ```
 
-## Platform Claude plugins (WooCommerce, Shopify, WordPress, WhatsApp Business, Instagram DMs, Facebook Messenger)
+## Platform Claude plugins (WooCommerce, Shopify, WordPress, WhatsApp Business, Instagram DMs, Facebook Messenger, Shared Email)
 
 Each folder in `claude-plugins/` is a separate plugin:
 
@@ -196,10 +196,11 @@ Each folder in `claude-plugins/` is a separate plugin:
 - `claude-plugins/whatsapp-business/`: **WhatsApp Business Customer Support by Chatway**
 - `claude-plugins/instagram-dms/`: **Instagram DMs & Customer Support by Chatway**
 - `claude-plugins/facebook-messenger/`: **Facebook Messenger Customer Support by Chatway**
+- `claude-plugins/shared-email/`: **Shared Email Inbox & Team Email Management by Chatway**
 
 Each one is submitted on its own at [claude.ai/directory/manage](https://claude.ai/directory/manage)
 from its folder, and uses the same MCP server and OAuth as `claude/`. Below, `<platform>` is
-`woocommerce`, `shopify`, `wordpress`, `whatsapp-business`, `instagram-dms` or `facebook-messenger`.
+`woocommerce`, `shopify`, `wordpress`, `whatsapp-business`, `instagram-dms`, `facebook-messenger` or `shared-email`.
 
 | To change | Edit |
 |---|---|
