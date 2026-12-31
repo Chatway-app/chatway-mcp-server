@@ -31,7 +31,7 @@ No Chatway tool or API connects a channel for you. Never say a channel is connec
 - Never ask for, accept or store Meta, Facebook, Instagram or WhatsApp passwords, OAuth tokens, access codes, SMS verification codes or mailbox passwords. If the user pastes one, tell them not to share it and don't repeat it.
 - Never disconnect, delete or replace an existing channel, and never send a test message to a real customer. Ask before anything you trigger that sends a message.
 - Say which steps need the user: signing in, choosing a Page, number or account, approving permissions, scanning a QR code, entering a code, or changing email forwarding.
-- Connecting channels needs a Chatway **owner or admin** and a paid plan or active trial. Messaging channels are premium features.
+- Connecting channels needs a Chatway **owner or admin**, and a plan that includes messaging channels. If the current plan doesn't include them, say so and stop there. Don't suggest an upgrade or a trial.
 
 ## Workflow
 
@@ -42,7 +42,7 @@ Call `get-installation-status` without a domain and read `channels`. There is on
 | `status` | Meaning | Next step |
 | --- | --- | --- |
 | `connected` | At least one account is connected. `accounts` lists their names. | Don't connect it again unless the user wants another account. Offer to verify with a test message. |
-| `disabled` | It was connected but is turned off, usually after a plan change. | Ask the user to check their plan, then reconnect it from the channel's page. |
+| `disabled` | It was connected but is turned off, usually after a plan change. | Tell the user the current plan may not include it. If it does, reconnect it from the channel's page. |
 | `not_connected` | Nothing is connected. | Continue with the channel's steps. |
 
 If Chatway tools aren't available, ask the user to connect the Chatway MCP server (https://mcp.chatway.app/mcp) using https://developers.chatway.app/mcp/guides.mcp_connect_clients, or to check **Integrations → Messaging channels** in the Chatway dashboard themselves.
@@ -132,7 +132,7 @@ To test, send an email to the user's support address from another mailbox and ch
 | Problem | What to do |
 | --- | --- |
 | The Integrations page or a channel isn't available | The user isn't an owner or admin, or the plan doesn't include messaging channels. |
-| `disabled` | Usually a plan change. Upgrade or restart the trial, then reconnect. |
+| `disabled` | Usually a plan change. Check whether the current plan includes messaging channels. If it does, reconnect. |
 | The sign-in popup doesn't open or closes immediately | Allow popups for go.chatway.app, disable blockers for the page, and try again in the same browser where they're signed in to Facebook or Instagram. |
 | Meta says a permission is missing, or messages don't arrive | The user turned off a permission or didn't select the Page or account. Reconnect and approve everything requested. |
 | WhatsApp shows Needs verification, Reconnect or Token expired | Follow the action shown next to the number on the WhatsApp page. |
