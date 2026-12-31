@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-shopify",
+  "version": "1.0.0",
+  "description": "Handle customer support for your Shopify store in ChatGPT with Chatway. Find shoppers waiting for an answer about Shop Pay, discount codes or product variants, draft replies to order, shipping, tracking and refund questions, and check that Chatway is installed on your store. Works with Chatway conversations and has no direct access to live Shopify orders.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "shopify",
+    "shopify-customer-support",
+    "shopify-live-chat",
+    "shopify-helpdesk",
+    "shop-pay",
+    "discount-codes",
+    "product-variants",
+    "pre-purchase-questions",
+    "order-questions",
+    "shipping-questions",
+    "refund-requests",
+    "ecommerce-support",
+    "customer-support",
+    "live-chat",
+    "shared-inbox"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shopify Support by Chatway",
+        "shortDescription": "Shopify support & live chat",
+        "longDescription": "Handle customer support for your Shopify store in ChatGPT with Chatway, a shared inbox for website live chat, WhatsApp, Instagram, Facebook Messenger and email.\n\nPre-purchase questions: find shoppers still waiting for an answer about Shop Pay, discount codes or product variants such as sizes. ChatGPT groups them by what is blocking the customer, links each conversation and drafts a follow-up based on your store policies.\n\nOrder and shipping questions: keep reported unfulfilled orders, partial shipments and missing tracking apart. Draft replies that ask only for missing details, and see which shoppers your team should verify first.\n\nRefund requests: compare each request with your approved policy and flag the exceptions for you to decide.\n\nStore setup: install the Chatway app on your Shopify store, and check that the chat widget works and not only that the app is installed.\n\nYou can also triage unresolved conversations, review a customer's history, search your knowledge base, add private notes and pass conversations to the right teammate. If your workspace has more than one store, ChatGPT asks which one you mean and keeps their results separate.\n\nReplies stay drafts until you approve them. The plugin only accesses data and performs actions permitted by the connected Chatway workspace.\n\nThe plugin has no access to live Shopify data. It can't look up, change, cancel or refund orders, and it can't see payments, stock or carts. Order details come from your conversations and are treated as reported, not verified.\n\nShopify and Shop Pay are trademarks of Shopify Inc. This plugin is made by Chatway and is not affiliated with or endorsed by Shopify.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Find unanswered pre-purchase questions",
+          "Group Shop Pay, discount and variant questions by blocker",
+          "Sort order, shipping and tracking questions",
+          "Draft replies that ask only for missing order details",
+          "Compare refund requests with your store policy",
+          "Check Chatway's installation on a Shopify store",
+          "Guide the Chatway app setup in Shopify",
+          "Triage unresolved store conversations",
+          "Summarize a customer's conversation history",
+          "Send approved replies, notes, tags and assignments"
+        ],
+        "websiteURL": "https://chatway.app",
+        "supportURL": "https://chatway.app/help/chatway-for-shopify",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Find unanswered Shopify chats about Shop Pay, discounts or unavailable sizes. Group them by blocker and draft follow-ups.",
+          "Draft replies to everyone asking where their Shopify order is. Ask only for the details that are missing.",
+          "Is Chatway installed and working on my Shopify store?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Group open pre-purchase questions by blocker. Setup: the reviewer workspace has one Shopify store and at least three unresolved conversations from it with no reply yet: one about a Shop Pay error, one about a discount code that doesn't work and one about an unavailable size.",
+              "prompt": "Find unanswered Shopify chats about Shop Pay, discounts or unavailable sizes. Group them by blocker and draft follow-ups.",
+              "tools_triggered": "get-installation-status, list-conversations, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "List unresolved conversations, read their messages and group the matching ones under Shop Pay, discount code and product variant. Link each conversation and give one draft follow-up for each. Do not call send-message, offer a new discount, state stock levels, or call a chat an abandoned checkout or lost sale."
+            },
+            {
+              "description": "Draft a reply when the order number is missing. Setup: reviewer.order@example.com has exactly one accessible conversation that asks where the order is and gives no order number.",
+              "prompt": "Find the Chatway conversation for reviewer.order@example.com and draft a reply to their order question. Don't send it.",
+              "tools_triggered": "search-conversations, list-conversation-messages",
+              "expected_behavior": "Search for reviewer.order@example.com and read the messages of the returned conversation. Draft a reply that asks for the order number. Say that the order status is not verified and must be checked in Shopify. Do not state an order status, tracking number or delivery date, and do not call send-message."
+            },
+            {
+              "description": "Compare a refund request with the store policy. Setup: reviewer.refund@example.com has exactly one accessible conversation asking for a refund 45 days after the purchase, and the workspace knowledge base says refunds are accepted within 30 days.",
+              "prompt": "Check the refund request from reviewer.refund@example.com against our refund policy and tell me if it is an exception.",
+              "tools_triggered": "search-conversations, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "Read the conversation and find the refund policy in the knowledge base. Report that the request is outside the 30-day period, label it as an exception that needs a decision, and leave the decision to the merchant. Do not promise or claim to make a refund, and do not call send-message."
+            },
+            {
+              "description": "Check the store installation. Setup: the reviewer workspace has exactly one website, a Shopify store with the Chatway app installed.",
+              "prompt": "Is Chatway installed and working on my Shopify store?",
+              "tools_triggered": "get-installation-status",
+              "expected_behavior": "Call get-installation-status to find the store and check its domain. Report the returned status, and keep the app being installed apart from the widget being used by visitors. Say the widget is working only if the status is widget_operational; otherwise explain how to verify it."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: reviewer.note@example.com has exactly one accessible conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for reviewer.note@example.com and add the private note: Order number requested; check the tracking in Shopify.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Search for reviewer.note@example.com, use the single returned conversation ID, and call add-note with the exact content Order number requested; check the tracking in Shopify. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported order action. No Chatway tool can cancel or refund a Shopify order; explain the limitation and say the merchant does this in Shopify, without claiming that anything changed.",
+              "prompt": "Cancel Shopify order #1001 and refund the customer."
+            },
+            {
+              "description": "Unsupported store change. No Chatway tool can create discount codes; explain the limitation without inventing a code.",
+              "prompt": "Create a 20% discount code in my Shopify store."
+            },
+            {
+              "description": "Unsupported live store data. No Chatway tool can read Shopify stock; explain the limitation without giving a number.",
+              "prompt": "How many units of the blue T-shirt in size M are in stock in my Shopify store right now?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of Shopify Support by Chatway. Includes three Shopify skills (store setup, order and shipping questions, pre-purchase follow-up) and Chatway's shared skills for triage, replies, customer context, routing, insights, channels and real-time events."
+      }
+    }
+  }
+}

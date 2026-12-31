@@ -1,4 +1,4 @@
-# Shared skills from skills/ to include in the Shopify Claude plugin, one per line.
+# Shared skills from skills/ to include in the Shopify Claude and ChatGPT plugins, one per line.
 chatway-ai-reply-assistant
 chatway-connect-channels
 chatway-customer-context

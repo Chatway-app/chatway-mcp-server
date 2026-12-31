@@ -7,10 +7,13 @@ on:
       - "skills/**"
       - "platform-skills/**"
       - "claude-plugins/**"
+      - "chatgpt-plugins/**"
       - ".mcp.json"
       - "LICENSE"
       - "scripts/build-claude-plugin.sh"
+      - "scripts/build-chatgpt-plugin.sh"
       - ".github/workflows/build-claude-plugin.yml"
+      - ".github/workflows/build-chatgpt-plugin.yml"
       - ".github/workflows/claude-plugins.yml"
 
 concurrency:
@@ -78,3 +81,13 @@ jobs:
     uses: ./.github/workflows/build-claude-plugin.yml
     with:
       platform: shared-email
+
+  # ChatGPT plugins are built here too, so two jobs never push at the same time.
+  chatgpt-shopify:
+    needs: shared-email
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: shopify
