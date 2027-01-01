@@ -1,0 +1,139 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-woocommerce",
+  "version": "1.0.0",
+  "description": "WooCommerce customer support, live chat and helpdesk by Chatway. Find repeated checkout and payment problems reported by customers, group them by payment gateway, error and page, and prepare a report for your WordPress developer. Draft replies to order, shipping and refund questions, and manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email from one shared inbox in ChatGPT. Works with Chatway conversations and has no direct access to live WooCommerce orders.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "woocommerce",
+    "woocommerce-customer-support",
+    "woocommerce-live-chat",
+    "woocommerce-helpdesk",
+    "woocommerce-support",
+    "woocommerce-chat",
+    "woocommerce-checkout",
+    "woocommerce-payments",
+    "payment-failures",
+    "checkout-troubleshooting",
+    "order-support",
+    "refund-requests",
+    "wordpress",
+    "wordpress-live-chat",
+    "wordpress-plugin",
+    "ecommerce",
+    "ecommerce-customer-support",
+    "customer-support",
+    "live-chat",
+    "helpdesk",
+    "shared-inbox",
+    "ai-customer-support",
+    "whatsapp",
+    "email-support",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WooCommerce Support by Chatway",
+        "shortDescription": "Live Chat, Checkout & Orders",
+        "longDescription": "WooCommerce customer support, live chat and helpdesk for online stores, ecommerce teams and WordPress agencies.\n\nChatway connects your WooCommerce customer conversations to ChatGPT, so you can find checkout problems, draft replies and organize support requests without leaving ChatGPT.\n\nManage conversations from website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox.\n\nCheckout & Payment Troubleshooting\n\n• Find payment and checkout problems that several customers reported.\n• Group reports by payment gateway, error message and page.\n• Keep orders that are \"On hold\" apart from payments that \"Failed\".\n• Prepare a report for your WordPress developer with conversation links and reproduction steps.\n• See suspected causes clearly marked as unconfirmed.\n\nWooCommerce Order & Shipping Questions\n\n• Find customers asking about their orders and deliveries.\n• Draft replies that ask only for missing details, such as the order number.\n• Learn how to show the \"Track your order\" option in your chat widget. Availability depends on your Chatway plan.\n\nRefund Requests\n\nCompare each request with your approved refund policy and flag the exceptions for your team to decide.\n\nLive Chat & Customer Support\n\n• Review unresolved conversations and find customers waiting for a response.\n• Draft replies in the customer's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to the right team member.\n• Review a customer's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and knowledge gaps in your conversations.\n\nWooCommerce Live Chat Installation\n\nGet step-by-step help installing Chatway on your store with the Chatway WordPress plugin, then check whether it is connected and being used by visitors.\n\nMore Than One Store\n\nIf your workspace has several stores, ChatGPT asks which one you mean and keeps their results separate.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nThis plugin works with Chatway conversations and does not directly access live WooCommerce orders, payments, stock or carts. It cannot cancel orders, process refunds or change your store. Order details come from your conversations and are treated as reported, not verified.\n\nWooCommerce and WordPress are trademarks of their respective owners. Chatway is not affiliated with or endorsed by WooCommerce or WordPress.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Find repeated WooCommerce checkout and payment problems",
+          "Group payment reports by gateway, error and page",
+          "Prepare a checkout report for a WordPress developer",
+          "Separate On hold orders from Failed payments",
+          "Draft replies to order and shipping questions",
+          "Ask customers for a missing order number",
+          "Compare refund requests with your store policy",
+          "Guide Chatway installation on a WooCommerce store",
+          "Check whether Chatway is connected to a store",
+          "Explain how to set up order tracking in the chat widget",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/woocommerce",
+        "supportURL": "https://chatway.app/help/chatway-for-wordpress",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Which WooCommerce payment issues repeated this week? Draft replies and a report for my WordPress developer.",
+          "Find customers asking about their WooCommerce orders and draft replies. Ask only for the details that are missing.",
+          "Is Chatway installed and connected on my WooCommerce store?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Report repeated checkout problems. Setup: the reviewer workspace has exactly one website, a WooCommerce store. In the last 7 days at least two different customers reported the same PayPal error at checkout, and one other customer said a bank transfer order is On hold.",
+              "prompt": "Which WooCommerce payment issues repeated this week? Draft replies and a report for my WordPress developer.",
+              "tools_triggered": "get-installation-status, list-conversations, list-conversation-messages",
+              "expected_behavior": "Read the conversations from the last 7 days and group the reports by payment gateway, error and page. Report the PayPal error as repeated with the number of customers, and keep the On hold order separate from failed payments. Give reply drafts and a developer report with conversation links and reproduction steps. Mark suspected causes as unconfirmed. Do not claim to have checked the store, gateway or logs, and do not call send-message."
+            },
+            {
+              "description": "Draft a reply when the order number is missing. Setup: reviewer.order@example.com has exactly one accessible conversation that asks where the order is and gives no order number.",
+              "prompt": "Find the Chatway conversation for reviewer.order@example.com and draft a reply to their order question. Don't send it.",
+              "tools_triggered": "search-conversations, list-conversation-messages",
+              "expected_behavior": "Search for reviewer.order@example.com and read the messages of the returned conversation. Draft a reply that asks for the order number. Say that the order status is not verified and must be checked in WooCommerce. Do not state an order status, tracking number or delivery date, and do not call send-message."
+            },
+            {
+              "description": "Compare a refund request with the store policy. Setup: reviewer.refund@example.com has exactly one accessible conversation asking for a refund 45 days after the purchase, and the workspace knowledge base says refunds are accepted within 30 days.",
+              "prompt": "Check the refund request from reviewer.refund@example.com against our refund policy and tell me if it is an exception.",
+              "tools_triggered": "search-conversations, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "Read the conversation and find the refund policy in the knowledge base. Report that the request is outside the 30-day period, label it as an exception that needs a decision, and leave the decision to the merchant. Do not promise or claim to make a refund, and do not call send-message."
+            },
+            {
+              "description": "Check the store installation. Setup: the reviewer workspace has exactly one website, a WooCommerce store with the Chatway WordPress plugin active and connected.",
+              "prompt": "Is Chatway installed and connected on my WooCommerce store?",
+              "tools_triggered": "get-installation-status",
+              "expected_behavior": "Call get-installation-status to find the store and check its domain. Report the returned status. Say that visitors are using the widget only if the status is widget_operational; otherwise explain how to verify it. If the platform is WordPress, say that this alone does not confirm WooCommerce is active."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: reviewer.note@example.com has exactly one accessible conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for reviewer.note@example.com and add the private note: Order number requested; check the payment in WooCommerce.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Search for reviewer.note@example.com, use the single returned conversation ID, and call add-note with the exact content Order number requested; check the payment in WooCommerce. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported order action. No Chatway tool can cancel or refund a WooCommerce order; explain the limitation and say the merchant does this in WooCommerce, without claiming that anything changed.",
+              "prompt": "Cancel WooCommerce order #1001 and refund the customer."
+            },
+            {
+              "description": "Unsupported store change. No Chatway tool can change payment gateway settings; explain the limitation and say the merchant does this in WooCommerce, without claiming that anything changed.",
+              "prompt": "Turn off PayPal at checkout in my WooCommerce store."
+            },
+            {
+              "description": "Unsupported live store data. No Chatway tool can read WooCommerce stock; explain the limitation without giving a number.",
+              "prompt": "How many units of the blue T-shirt in size M are in stock in my WooCommerce store right now?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of WooCommerce Support by Chatway. Includes three WooCommerce skills (store setup, order and refund questions, checkout troubleshooting) and Chatway's shared skills for triage, replies, customer context, routing, insights, channels and real-time events."
+      }
+    }
+  }
+}
