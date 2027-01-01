@@ -118,3 +118,30 @@ jobs:
     uses: ./.github/workflows/build-chatgpt-plugin.yml
     with:
       platform: whatsapp-business
+
+  chatgpt-instagram-dms:
+    needs: chatgpt-whatsapp-business
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: instagram-dms
+
+  chatgpt-facebook-messenger:
+    needs: chatgpt-instagram-dms
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: facebook-messenger
+
+  chatgpt-shared-email:
+    needs: chatgpt-facebook-messenger
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: shared-email

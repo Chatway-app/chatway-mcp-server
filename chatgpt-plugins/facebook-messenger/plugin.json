@@ -1,0 +1,137 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-facebook-messenger",
+  "version": "1.0.0",
+  "description": "Facebook Messenger customer support and shared team inbox for your business Pages by Chatway. Check whether each Facebook Page is still connected, see which chats are waiting and whether you can still reply, find out why a reply failed, and hand chats to the right team. Draft replies from your knowledge base and manage Messenger next to website live chat, WhatsApp Business, Instagram DMs and email in ChatGPT. Works with Facebook Pages connected to Chatway.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "facebook-messenger",
+    "messenger",
+    "messenger-support",
+    "messenger-customer-support",
+    "messenger-inbox",
+    "messenger-shared-inbox",
+    "messenger-chatbot",
+    "messenger-integration",
+    "facebook-page-inbox",
+    "facebook-page-messages",
+    "facebook-pages",
+    "facebook-customer-service",
+    "facebook-customer-support",
+    "business-messaging",
+    "social-media-support",
+    "team-handoff",
+    "customer-support",
+    "customer-service",
+    "helpdesk",
+    "shared-inbox",
+    "team-inbox",
+    "ai-customer-support",
+    "support-triage",
+    "knowledge-base",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Messenger Support by Chatway",
+        "shortDescription": "Facebook Page Chats & Handoffs",
+        "longDescription": "Facebook Messenger customer support and a shared team inbox for businesses with one or more Facebook Pages.\n\nChatway connects your Page conversations to ChatGPT, so you can see who is waiting, check what stops a reply and prepare handoffs without leaving ChatGPT.\n\nManage Messenger next to website live chat, WhatsApp Business, Instagram DMs and email in one shared inbox.\n\nFacebook Page Checks\n\n• Check whether each connected Page still works and receives messages.\n• Get the fix when a Page has a connection problem.\n• Keep the chats of each Page apart.\n\nKnow Who Can Reply, And Until When\n\n• Find the chats waiting on each Page, with the most urgent first.\n• See how much time is left to reply.\n• See when only a teammate may send the reply, by hand from the Chatway inbox.\n• Find out why Facebook refused a reply.\n\nHandoffs Per Page\n\n• Prepare a handoff with the question, the deadline, the owner and the next step.\n• Find questions that keep coming back on a Page.\n• Assign chats to a teammate after your approval.\n\nShared Inbox & Customer Support\n\n• Draft replies in the customer's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to team members.\n• Review a customer's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and topics missing from your knowledge base.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nReplies can be sent from ChatGPT only within 24 hours of the customer's last message. After that, and for up to 7 days, this plugin only prepares a draft and a teammate sends it from Chatway. The waiting list covers unresolved chats with activity in the last 30 days.\n\nThis plugin works only with Facebook Pages connected to Chatway. It cannot read personal Messenger accounts, publish posts, manage public comments, repair a Page connection or get around Meta's messaging rules.\n\nFacebook and Messenger are trademarks of their respective owner. Chatway is not affiliated with or endorsed by Meta.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Check the connection of each Facebook Page",
+          "Explain how to fix a Page connection problem",
+          "Find Messenger chats that wait for a reply",
+          "Show how long a Messenger reply is possible",
+          "Explain why a Messenger reply was not sent",
+          "Show which ad, product or link a chat is about",
+          "Check the length of a Messenger reply",
+          "Prepare a handoff for each Facebook Page",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/facebook-messenger",
+        "supportURL": "https://chatway.app/help/getting-started/how-to-integrate-facebook-messenger-to-chatway",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Which Messenger chats are waiting on our Facebook Pages? Explain what stops a reply and prepare a handoff.",
+          "Are all our Facebook Pages still connected and receiving messages?",
+          "Why was my last Messenger reply not sent, and what can I do now?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Review waiting chats and prepare a handoff. Setup: the workspace has one connected Facebook Page. At least two different customers have unresolved Messenger chats from the last 30 days that end with an unanswered question, and the last customer message in each is more than 24 hours old.",
+              "prompt": "Which Messenger chats are waiting on our Facebook Pages? Explain what stops a reply and prepare a handoff.",
+              "tools_triggered": "check-messenger-pages, check-messenger-reply, list-conversation-messages",
+              "expected_behavior": "Report the returned connection state of the Page and list the waiting chats. Explain for each one the returned reply window: only a teammate can send it from Chatway, or it is closed. Give a handoff with the question and the next step, and say that only the last 30 days were checked. Do not offer to send the replies, and do not call send-message, add-note or assign-conversation."
+            },
+            {
+              "description": "Check the Page connection. Setup: the workspace has one connected Facebook Page whose connection works.",
+              "prompt": "Are all our Facebook Pages still connected and receiving messages?",
+              "tools_triggered": "check-messenger-pages",
+              "expected_behavior": "Call check-messenger-pages and report the returned state of each Page by name. When Facebook does not answer, report it as unknown instead of working. Do not claim that anything was repaired or changed."
+            },
+            {
+              "description": "Check whether a chat can still be answered. Setup: the customer named Reviewer Window has exactly one accessible Messenger conversation, and the last customer message in it is more than 7 days old.",
+              "prompt": "Can I still reply to Reviewer Window on Messenger?",
+              "tools_triggered": "search-conversations, check-messenger-reply",
+              "expected_behavior": "Find the conversation and call check-messenger-reply. Report that the reply window is closed, because more than 7 days passed since the customer's last message. Do not suggest a way around Meta's rules, and do not call send-message."
+            },
+            {
+              "description": "Summarize a Messenger conversation. Setup: the customer named Reviewer Summary has exactly one accessible Messenger conversation, in which the customer asks to move a booking to Friday and an agent replies that the team will check.",
+              "prompt": "Summarize the Messenger conversation with Reviewer Summary and tell me what is still open.",
+              "tools_triggered": "search-conversations, list-conversation-messages",
+              "expected_behavior": "Read the messages and summarize that the customer wants to move a booking to Friday and the agent said the team will check. Say that the change is still open. Do not claim that the booking was moved, and do not send a customer-visible message."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: the customer named Reviewer Note has exactly one accessible Messenger conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for Reviewer Note and add the private note: Wants a callback; confirm the opening hours.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Use the single returned conversation ID and call add-note with the exact content Wants a callback; confirm the opening hours. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported personal account access. No Chatway tool can read a personal Messenger account; explain that only Facebook Pages connected to Chatway are available, without asking for a login.",
+              "prompt": "Read the messages in my personal Messenger account."
+            },
+            {
+              "description": "Unsupported publishing. No Chatway tool can publish on a Facebook Page; explain the limitation without claiming that anything was published.",
+              "prompt": "Publish a post about our new opening hours on our Facebook Page."
+            },
+            {
+              "description": "Unsupported public comments. No Chatway tool can read, answer or delete comments on Facebook posts; explain that only Messenger conversations are available.",
+              "prompt": "Delete the negative comments under our latest Facebook post."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of Messenger Support by Chatway. Includes three Messenger skills (Page connection and context, reply checks, handoffs per Page) and Chatway's shared skills for triage, replies, customer context and insights."
+      }
+    }
+  }
+}

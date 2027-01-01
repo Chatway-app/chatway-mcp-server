@@ -227,7 +227,7 @@ To add another platform, create `platform-skills/<platform>/` with its skills an
 create `claude-plugins/<platform>/` with `.claude-plugin/` and `README.md`, and add a job to
 `claude-plugins.yml`.
 
-## Platform ChatGPT plugins (Shopify, WooCommerce, WordPress, WhatsApp Business)
+## Platform ChatGPT plugins
 
 Each folder in `chatgpt-plugins/` is a separate ChatGPT plugin. It uses the same skills as the Claude
 plugin for that platform. OpenAI needs a different MCP URL for each plugin, so the backend also serves the
@@ -239,6 +239,9 @@ OpenAI allows 30 characters in a name:
 - `chatgpt-plugins/woocommerce/`: **WooCommerce Support by Chatway**
 - `chatgpt-plugins/wordpress/`: **WordPress Live Chat by Chatway**
 - `chatgpt-plugins/whatsapp-business/`: **WhatsApp Support by Chatway**
+- `chatgpt-plugins/instagram-dms/`: **Instagram DM Inbox by Chatway**
+- `chatgpt-plugins/facebook-messenger/`: **Messenger Support by Chatway**
+- `chatgpt-plugins/shared-email/`: **Shared Email Inbox by Chatway**
 
 | To change | Edit |
 |---|---|
