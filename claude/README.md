@@ -1,6 +1,6 @@
 # Chatway Customer Support for Claude
 
-**What Claude can do in your Chatway account:** with the permissions you grant, Claude can send replies and WhatsApp templates to customers; assign, unassign, resolve and reopen conversations, mark them unread and request a human; set the connection's Send Replies as agent online or offline; add notes; add, change or remove tags and custom data; create, edit, publish, unpublish and delete Help Center articles and categories; and email a problem report to the Chatway team. Customer messages and changes to a single conversation run right away. Changing several conversations at once, publishing, unpublishing or deleting Help Center content, editing published articles, and sending a problem report need your approval first. No tool can make payments, change who has access to your account, or delete conversations. [See every action](#actions-claude-can-take).
+**What Claude can do in your Chatway account:** with the permissions you grant, Claude can send replies and WhatsApp templates to customers; assign, unassign, resolve and reopen conversations, mark them unread and request a human; set agents you can manage online or offline; add notes; add, change or remove tags and custom data; create, edit, publish, unpublish and delete Help Center articles and categories; and email a problem report to the Chatway team. Customer messages and changes to a single conversation run right away. Changing several conversations at once, publishing, unpublishing or deleting Help Center content, editing published articles, and sending a problem report need your approval first. No tool can make payments, change who has access to your account, or delete conversations. [See every action](#actions-claude-can-take).
 
 Turn Claude into your AI customer support assistant with [Chatway](https://chatway.app), an omnichannel customer support platform that brings website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs, and email together in one shared inbox.
 
@@ -33,7 +33,7 @@ The plugin connects Claude to your Chatway account through the Chatway MCP serve
 | `resolve-conversation` | Marks one conversation as resolved. |
 | `unresolve-conversation` | Reopens one conversation. |
 | `mark-conversation-unread` | Marks a conversation as unread for your teammates. |
-| `set-agent-online-status` | Sets the connection's Send Replies as agent online or offline. |
+| `set-agent-online-status` | Sets an agent online or offline, by ID, full name or email. |
 | `handoff-to-human` | Requests a human for a conversation and stops AI replies while the handoff is active. |
 | `add-note` | Adds an internal note that customers can't see. |
 | `add-tag` | Adds a tag to a customer, and creates the tag if it doesn't exist. |
