@@ -109,3 +109,12 @@ jobs:
     uses: ./.github/workflows/build-chatgpt-plugin.yml
     with:
       platform: wordpress
+
+  chatgpt-whatsapp-business:
+    needs: chatgpt-wordpress
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: whatsapp-business
