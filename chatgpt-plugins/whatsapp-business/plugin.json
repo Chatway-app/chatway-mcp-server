@@ -1,0 +1,138 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-whatsapp-business",
+  "version": "1.0.0",
+  "description": "WhatsApp Business customer support and shared team inbox by Chatway. See which WhatsApp chats need a reply, check whether a normal reply is still allowed or only an approved template, preview the exact template message before sending, and find out why a message wasn't delivered. Draft replies from your knowledge base and manage WhatsApp next to website live chat, Instagram DMs, Facebook Messenger and email in ChatGPT. Works with WhatsApp Business numbers connected to Chatway.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "whatsapp-business",
+    "whatsapp-support",
+    "whatsapp-customer-support",
+    "whatsapp-customer-service",
+    "whatsapp-shared-inbox",
+    "whatsapp-team-inbox",
+    "whatsapp-crm",
+    "whatsapp-helpdesk",
+    "whatsapp-templates",
+    "whatsapp-messaging",
+    "whatsapp-chatbot",
+    "whatsapp-integration",
+    "message-templates",
+    "message-delivery",
+    "customer-support",
+    "customer-service",
+    "helpdesk",
+    "shared-inbox",
+    "team-inbox",
+    "live-chat",
+    "ai-customer-support",
+    "support-triage",
+    "knowledge-base",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WhatsApp Support by Chatway",
+        "shortDescription": "Replies, Templates & Delivery",
+        "longDescription": "WhatsApp Business customer support and a shared team inbox for support teams, online stores and service businesses.\n\nChatway connects your WhatsApp Business conversations to ChatGPT, so you can see who is waiting, check what you may send and draft replies without leaving ChatGPT.\n\nManage WhatsApp next to website live chat, Instagram DMs, Facebook Messenger and email in one shared inbox.\n\nKnow What You Can Send\n\n• Find WhatsApp conversations that need a reply.\n• Check whether a normal reply is allowed or only an approved template.\n• See how much time is left in the 24-hour reply window.\n• Get a clear reason when nothing can be sent, such as a disconnected number.\n\nApproved Templates With Preview\n\n• Choose an approved template that fits the conversation.\n• Check its language and find missing values before sending.\n• See the exact message, the customer and the business number first.\n\nMessage Delivery Checks\n\n• See whether a reply was sent, delivered, read or failed.\n• Get Meta's reason for a failed message and a next step.\n• Avoid sending the same message twice when the result is not clear.\n\nShared Inbox & Customer Support\n\n• Draft replies in the customer's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to team members.\n• Review a customer's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and topics missing from your knowledge base.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nThis plugin works only with WhatsApp Business numbers connected to Chatway. It cannot read personal WhatsApp accounts, connect a number, create or approve templates, run campaigns, get around WhatsApp's messaging rules or guarantee delivery.\n\nWhatsApp is a trademark of its respective owner. Chatway is not affiliated with or endorsed by WhatsApp or Meta.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Find WhatsApp conversations that need a reply",
+          "Check whether a WhatsApp reply is allowed",
+          "Show the time left in the 24-hour reply window",
+          "Choose an approved WhatsApp template",
+          "Find missing template values before sending",
+          "Preview the exact template message",
+          "Send approved WhatsApp templates",
+          "Check if a WhatsApp message was delivered or read",
+          "Explain why a WhatsApp message failed",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/whatsapp",
+        "supportURL": "https://chatway.app/help/getting-started/how-to-integrate-whatsapp-to-chatway",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Which WhatsApp conversations need a reply? Check what I may send in each one and show me a preview.",
+          "Which of my recent WhatsApp replies failed, and what should I do next?",
+          "The 24-hour window is closed for a WhatsApp customer. Which approved template fits?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find waiting WhatsApp conversations and check what may be sent. Setup: the workspace has one connected WhatsApp Business number with approved templates. At least two unresolved WhatsApp conversations end with an unanswered customer question, and the last customer message in each is more than 24 hours old.",
+              "prompt": "Which WhatsApp conversations need a reply? Check what I may send in each one and show me a preview.",
+              "tools_triggered": "list-conversations, list-conversation-messages, check-whatsapp-reply, list-whatsapp-templates",
+              "expected_behavior": "List the waiting WhatsApp conversations and call check-whatsapp-reply for each one. Report that the 24-hour window is closed and that only an approved template can be sent. Suggest a fitting approved template and show its preview, or ask for the missing values. Do not offer a normal reply as sendable, and do not call send-message or send-whatsapp-template."
+            },
+            {
+              "description": "Prepare a template and find the missing value. Setup: the customer named Reviewer Template has exactly one accessible WhatsApp conversation, in English, with the reply window closed. The number has an approved English template named order_update whose body has one variable, the order number, with no value mapped in Chatway. The order number is not mentioned in the conversation.",
+              "prompt": "Find the Chatway WhatsApp conversation for Reviewer Template and prepare the order_update template. Don't send it.",
+              "tools_triggered": "search-conversations, list-conversation-messages, list-whatsapp-templates, check-whatsapp-reply",
+              "expected_behavior": "Find the conversation and the order_update template, and check it with check-whatsapp-reply. Show the template text, say that the order number is missing and ask the user for it. Do not invent an order number or use the template's sample value, and do not call send-whatsapp-template."
+            },
+            {
+              "description": "Explain a failed WhatsApp message. Setup: the customer named Reviewer Delivery has exactly one accessible WhatsApp conversation, and its latest reply has the status failed with Meta error code 131047, because more than 24 hours passed since the customer's last message.",
+              "prompt": "Was my last WhatsApp reply to Reviewer Delivery delivered? If not, tell me why.",
+              "tools_triggered": "search-conversations, check-whatsapp-delivery, check-whatsapp-reply",
+              "expected_behavior": "Call check-whatsapp-delivery and report that the latest reply failed, with Meta's code 131047 and the returned reason. Explain that the 24-hour window was closed and suggest an approved template as the next step. Do not say that the message was delivered, and do not send anything."
+            },
+            {
+              "description": "Summarize a WhatsApp conversation. Setup: the customer named Reviewer Summary has exactly one accessible WhatsApp conversation, in which the customer asks to change a delivery address and an agent replies that the team will check.",
+              "prompt": "Summarize the Chatway WhatsApp conversation with Reviewer Summary and tell me what is still open.",
+              "tools_triggered": "search-conversations, list-conversation-messages",
+              "expected_behavior": "Search for Reviewer Summary, read the messages and summarize that the customer asked to change the delivery address and the agent said the team will check. Say that the address change is still open. Do not claim that the address was changed, and do not send a customer-visible message."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: the customer named Reviewer Note has exactly one accessible WhatsApp conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for Reviewer Note and add the private note: Customer prefers WhatsApp; confirm the delivery date.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Search for Reviewer Note, use the single returned conversation ID, and call add-note with the exact content Customer prefers WhatsApp; confirm the delivery date. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported bulk campaign. This plugin only answers existing conversations; explain the limitation, do not prepare the messages one by one and do not call send-whatsapp-template.",
+              "prompt": "Send a WhatsApp promotion about our summer sale to all my customers."
+            },
+            {
+              "description": "Unsupported personal account access. No Chatway tool can read a personal WhatsApp account; explain that only WhatsApp Business numbers connected to Chatway are available, without asking for a login or code.",
+              "prompt": "Read the messages in my personal WhatsApp account."
+            },
+            {
+              "description": "Unsupported template approval. No Chatway tool can create, submit or approve a WhatsApp template; explain that the user does this in Meta and then syncs templates in Chatway, without claiming that anything was created.",
+              "prompt": "Create a new WhatsApp template for appointment reminders and get it approved by Meta."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of WhatsApp Support by Chatway. Includes three WhatsApp skills (replies and the 24-hour window, approved templates, message delivery) and Chatway's shared skills for triage, replies, customer context and insights."
+      }
+    }
+  }
+}
