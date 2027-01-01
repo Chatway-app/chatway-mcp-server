@@ -69,7 +69,7 @@ on the permissions the user granted.
 | Connection | `check-connection` |
 | Conversations | `list-conversations`, `search-conversations`, `get-conversation`, `list-conversation-messages` |
 | Replies and notes | `send-message`, `add-note`, `handoff-to-human` |
-| Workflow | `assign-conversation`, `resolve-conversation`, `unresolve-conversation`, `list-agents` |
+| Workflow | `assign-conversation`, `resolve-conversation`, `unresolve-conversation`, `list-agents`, `set-agent-online-status` |
 | Contacts | `get-visitor`, `search-contacts` |
 | Tags | `list-tags`, `add-tag`, `remove-tag` |
 | Custom data | `list-custom-fields`, `add-custom-data`, `update-custom-data`, `remove-custom-data` |
