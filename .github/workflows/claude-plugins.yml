@@ -100,3 +100,12 @@ jobs:
     uses: ./.github/workflows/build-chatgpt-plugin.yml
     with:
       platform: woocommerce
+
+  chatgpt-wordpress:
+    needs: chatgpt-woocommerce
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: wordpress
