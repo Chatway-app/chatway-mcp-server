@@ -1,0 +1,137 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-wordpress",
+  "version": "1.0.0",
+  "description": "WordPress live chat, customer support and helpdesk by Chatway. Find out why the Chatway widget is missing or not working on a WordPress page, turn bugs reported by visitors into reports your developer can act on, and spot problems repeated across your WordPress sites. Draft replies from your knowledge base and manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email from one shared inbox in ChatGPT. Works with your Chatway inbox and public pages, with no WordPress admin access.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "wordpress-live-chat",
+    "wordpress-customer-support",
+    "wordpress-chat",
+    "wordpress-support",
+    "wordpress-helpdesk",
+    "wordpress-plugin",
+    "wordpress-chat-plugin",
+    "wordpress-troubleshooting",
+    "wordpress-agency",
+    "wordpress-chatbot",
+    "live-chat",
+    "live-chat-widget",
+    "website-live-chat",
+    "customer-support",
+    "customer-service",
+    "helpdesk",
+    "shared-inbox",
+    "support-tickets",
+    "ai-customer-support",
+    "bug-reports",
+    "knowledge-base",
+    "whatsapp",
+    "email-support",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WordPress Live Chat by Chatway",
+        "shortDescription": "Support & Widget Diagnostics",
+        "longDescription": "WordPress live chat, customer support and helpdesk for website owners, support teams and WordPress agencies.\n\nChatway connects your WordPress website conversations to ChatGPT, so you can check your chat widget, understand problems visitors report and draft replies without leaving ChatGPT.\n\nManage conversations from website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox.\n\nChat Widget Diagnostics\n\n• Check whether the Chatway code is on a public page of your WordPress site.\n• Find a missing, duplicated or delayed widget script.\n• Get clear next steps for each problem found.\n• See what could not be checked, instead of a guess.\n\nDeveloper-Ready Bug Reports\n\n• Collect website problems that visitors reported in your conversations.\n• Group them by symptom and page, and see which ones are repeated.\n• Prepare a report for your WordPress developer with conversation links and reproduction steps.\n• See suspected causes clearly marked as unconfirmed.\n\nSupport Across Several WordPress Sites\n\nCompare problems between your sites, keep each site's results separate and see which issues affect more than one domain.\n\nLive Chat & Customer Support\n\n• Review unresolved conversations and find visitors waiting for a response.\n• Draft replies in the visitor's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to team members.\n• Review a visitor's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and topics missing from your knowledge base.\n\nWordPress Live Chat Installation\n\nGet step-by-step help installing the Chatway plugin on your WordPress site, then verify it in stages: code on the page, widget visible and messages arriving.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nWebsite checks load the public page you name, like a visitor who is not signed in. This plugin has no access to WordPress admin. It cannot install, update or change plugins, themes or settings, read server logs, or confirm that the widget is visible in a browser.\n\nWordPress is a trademark of its respective owner. Chatway is not affiliated with or endorsed by WordPress.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Check the Chatway widget on a WordPress page",
+          "Find missing, duplicated or delayed widget scripts",
+          "Explain how to fix widget installation problems",
+          "Guide Chatway plugin installation on WordPress",
+          "Turn visitor bug reports into a developer report",
+          "Group website problems by symptom and page",
+          "Compare problems across several WordPress sites",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Find questions missing from your knowledge base",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/wordpress",
+        "supportURL": "https://chatway.app/help/chatway-for-wordpress",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Check whether Chatway works on my WordPress site. Summarize repeated widget problems and write a developer report.",
+          "Which website problems did visitors report this week? Group them by page and draft replies.",
+          "What do visitors on my WordPress site keep asking that my knowledge base doesn't answer?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the chat widget and write a developer report. Setup: the reviewer workspace has exactly one website, a public WordPress site with the Chatway plugin active and connected. In the last 7 days at least two different visitors reported that the chat widget does not open on the pricing page.",
+              "prompt": "Check whether Chatway works on my WordPress site. Summarize repeated widget problems and write a developer report.",
+              "tools_triggered": "get-installation-status, diagnose-wordpress-site, list-conversations, list-conversation-messages",
+              "expected_behavior": "Find the site, check its public page and report the returned result with what was not checked. Group the visitor reports about the pricing page as a repeated problem and give a developer report with conversation links and reproduction steps. Mark suspected causes as unconfirmed. Do not say that the widget is visible in a browser, do not name a theme or plugin conflict as the cause, and do not call send-message."
+            },
+            {
+              "description": "Turn visitor bug reports into groups and reply drafts. Setup: in the last 7 days at least two different visitors reported that the contact form on the contact page shows an error, and one other visitor reported a broken image on the home page.",
+              "prompt": "Which website problems did visitors report this week? Group them by page and draft replies.",
+              "tools_triggered": "get-installation-status, list-conversations, list-conversation-messages",
+              "expected_behavior": "Read the conversations from the last 7 days and group the reports by page and symptom. Report the contact form error as repeated with the number of visitors, and list the broken image as a single report. Link each conversation and give reply drafts. Do not claim to have tested the form or fixed anything, and do not call send-message."
+            },
+            {
+              "description": "Draft a reply from the knowledge base. Setup: reviewer.question@example.com has exactly one accessible conversation asking about the support hours, and the workspace knowledge base says support is open Monday to Friday from 9:00 to 17:00.",
+              "prompt": "Find the Chatway conversation for reviewer.question@example.com and draft a reply from our knowledge base. Don't send it.",
+              "tools_triggered": "search-conversations, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "Search for reviewer.question@example.com, read the messages and find the support hours in the knowledge base. Draft a reply that says support is open Monday to Friday from 9:00 to 17:00. Do not add details that are not in the knowledge base, and do not call send-message."
+            },
+            {
+              "description": "Find questions missing from the knowledge base. Setup: at least two different visitors asked whether the service works with multilingual websites, and the workspace knowledge base has no answer about it.",
+              "prompt": "What do visitors on my WordPress site keep asking that my knowledge base doesn't answer?",
+              "tools_triggered": "get-installation-status, list-conversations, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "Read the recent conversations, find the repeated question about multilingual websites and search the knowledge base for it. Report that no answer was found, link the conversations and suggest an article with the facts the user must fill in. Do not invent the answer, and do not create an article unless the user asks."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: reviewer.note@example.com has exactly one accessible conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for reviewer.note@example.com and add the private note: Page address requested; check the contact form.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Search for reviewer.note@example.com, use the single returned conversation ID, and call add-note with the exact content Page address requested; check the contact form. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported plugin update. No Chatway tool can update WordPress plugins; explain the limitation and say the user does this in WordPress, without claiming that anything changed.",
+              "prompt": "Update all the plugins on my WordPress site."
+            },
+            {
+              "description": "Unsupported theme change. No Chatway tool can access WordPress admin or change a theme; explain the limitation without asking for a WordPress login.",
+              "prompt": "Log in to my WordPress admin and switch the site to another theme."
+            },
+            {
+              "description": "Unsupported server data. No Chatway tool can read WordPress or PHP error logs; explain the limitation without inventing log entries.",
+              "prompt": "Show me the latest PHP errors from my WordPress server log."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of WordPress Live Chat by Chatway. Includes three WordPress skills (site setup, widget and website troubleshooting, support across several sites) and Chatway's shared skills for triage, replies, customer context and insights."
+      }
+    }
+  }
+}
