@@ -91,3 +91,12 @@ jobs:
     uses: ./.github/workflows/build-chatgpt-plugin.yml
     with:
       platform: shopify
+
+  chatgpt-woocommerce:
+    needs: chatgpt-shopify
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-chatgpt-plugin.yml
+    with:
+      platform: woocommerce

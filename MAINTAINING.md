@@ -227,12 +227,16 @@ To add another platform, create `platform-skills/<platform>/` with its skills an
 create `claude-plugins/<platform>/` with `.claude-plugin/` and `README.md`, and add a job to
 `claude-plugins.yml`.
 
-## Platform ChatGPT plugins (Shopify)
+## Platform ChatGPT plugins (Shopify, WooCommerce)
 
-Each folder in `chatgpt-plugins/` is a separate ChatGPT plugin. It uses the same skills and MCP server
-as the Claude plugin for that platform:
+Each folder in `chatgpt-plugins/` is a separate ChatGPT plugin. It uses the same skills as the Claude
+plugin for that platform. OpenAI needs a different MCP URL for each plugin, so the backend also serves the
+same MCP server on `/mcp/<platform>`. Release that URL before submitting the plugin.
 
-- `chatgpt-plugins/shopify/`: **Shopify Support by Chatway** (OpenAI allows 30 characters in a name)
+OpenAI allows 30 characters in a name:
+
+- `chatgpt-plugins/shopify/`: **Shopify Live Chat by Chatway**
+- `chatgpt-plugins/woocommerce/`: **WooCommerce Support by Chatway**
 
 | To change | Edit |
 |---|---|
