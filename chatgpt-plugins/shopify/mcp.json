@@ -3,7 +3,7 @@
   "mcpServers": {
     "chatway": {
       "type": "streamable-http",
-      "url": "https://mcp.chatway.app/mcp",
+      "url": "https://mcp.chatway.app/mcp/shopify",
       "extensions": {
         "com.openai": {
           "auth": {
@@ -11,7 +11,7 @@
             "authorizationUrl": "https://mcp.chatway.app/oauth/authorize",
             "tokenUrl": "https://mcp.chatway.app/oauth/token",
             "registrationUrl": "https://mcp.chatway.app/oauth/register",
-            "resource": "https://mcp.chatway.app/mcp",
+            "resource": "https://mcp.chatway.app/mcp/shopify",
             "defaultScopes": ["mcp:use"],
             "client": {
               "mode": "dcr"

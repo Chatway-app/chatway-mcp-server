@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatway-shopify",
   "version": "1.0.0",
-  "description": "Handle customer support for your Shopify store in ChatGPT with Chatway. Find shoppers waiting for an answer about Shop Pay, discount codes or product variants, draft replies to order, shipping, tracking and refund questions, and check that Chatway is installed on your store. Works with Chatway conversations and has no direct access to live Shopify orders.",
+  "description": "Shopify live chat, AI customer support and omnichannel helpdesk by Chatway. Manage ecommerce customer service conversations, support tickets, website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email directly from ChatGPT. Draft personalized customer replies, review order and shipping inquiries, handle refund questions, prioritize unanswered conversations, manage your shared inbox, collaborate with support agents and analyze customer feedback using your connected Chatway account.",
   "author": {
     "name": "Chatway",
     "url": "https://chatway.app"
@@ -12,52 +12,73 @@
   "license": "MIT",
   "keywords": [
     "shopify",
-    "shopify-customer-support",
     "shopify-live-chat",
-    "shopify-helpdesk",
-    "shop-pay",
-    "discount-codes",
-    "product-variants",
-    "pre-purchase-questions",
-    "order-questions",
-    "shipping-questions",
-    "refund-requests",
-    "ecommerce-support",
-    "customer-support",
+    "shopify-customer-support",
     "live-chat",
-    "shared-inbox"
+    "customer-support",
+    "shopify-helpdesk",
+    "shopify-customer-service",
+    "customer-service",
+    "helpdesk",
+    "ai-customer-support",
+    "shopify-chat",
+    "shopify-support",
+    "shopify-ai-assistant",
+    "ecommerce",
+    "ecommerce-customer-support",
+    "ecommerce-live-chat",
+    "shared-inbox",
+    "support-tickets",
+    "omnichannel",
+    "whatsapp",
+    "instagram",
+    "facebook-messenger",
+    "email-support",
+    "order-support",
+    "chatway"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Shopify Support by Chatway",
-        "shortDescription": "Shopify support & live chat",
-        "longDescription": "Handle customer support for your Shopify store in ChatGPT with Chatway, a shared inbox for website live chat, WhatsApp, Instagram, Facebook Messenger and email.\n\nPre-purchase questions: find shoppers still waiting for an answer about Shop Pay, discount codes or product variants such as sizes. ChatGPT groups them by what is blocking the customer, links each conversation and drafts a follow-up based on your store policies.\n\nOrder and shipping questions: keep reported unfulfilled orders, partial shipments and missing tracking apart. Draft replies that ask only for missing details, and see which shoppers your team should verify first.\n\nRefund requests: compare each request with your approved policy and flag the exceptions for you to decide.\n\nStore setup: install the Chatway app on your Shopify store, and check that the chat widget works and not only that the app is installed.\n\nYou can also triage unresolved conversations, review a customer's history, search your knowledge base, add private notes and pass conversations to the right teammate. If your workspace has more than one store, ChatGPT asks which one you mean and keeps their results separate.\n\nReplies stay drafts until you approve them. The plugin only accesses data and performs actions permitted by the connected Chatway workspace.\n\nThe plugin has no access to live Shopify data. It can't look up, change, cancel or refund orders, and it can't see payments, stock or carts. Order details come from your conversations and are treated as reported, not verified.\n\nShopify and Shop Pay are trademarks of Shopify Inc. This plugin is made by Chatway and is not affiliated with or endorsed by Shopify.",
+        "displayName": "Shopify Live Chat by Chatway",
+        "shortDescription": "Customer Support & Helpdesk",
+        "longDescription": "Shopify live chat, customer support and helpdesk for ecommerce businesses, online stores and customer service teams.\n\nChatway connects your Shopify customer conversations to ChatGPT, helping you manage customer inquiries, draft personalized replies, organize support tickets and collaborate with your team directly from ChatGPT.\n\nManage customer conversations from website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email through one shared inbox.\n\nLive Chat & Customer Support\n\n• Review incoming and unresolved customer conversations.\n• Find customers waiting for a response.\n• Prioritize urgent customer support requests.\n• Draft personalized replies in the customer's language.\n• Send approved responses directly through Chatway.\n• Review previous conversations and customer interactions.\n\nAI-Powered Customer Service\n\nUse ChatGPT as your AI customer support assistant. Prepare accurate responses using your Chatway knowledge base, frequently asked questions, help center articles and customer conversation history.\n\nIdentify unanswered questions, recurring customer issues and opportunities to improve your customer service.\n\nShopify Order & Shipping Support\n\n• Find customers asking about their orders.\n• Identify reported shipping delays and missing tracking information.\n• Prepare replies to order status and delivery questions.\n• Identify conversations about missing items and partial shipments.\n• Collect missing order information before escalating requests.\n• Compare refund and return requests with your store policies.\n\nPre-Purchase & Sales Support\n\nHelp shoppers who have questions before completing a purchase.\n\n• Identify unanswered product questions.\n• Find customers experiencing Shop Pay issues.\n• Review discount code and coupon-related inquiries.\n• Identify questions about product availability, sizes, colors and variants.\n• Draft personalized follow-up messages based on approved store information.\n\nOmnichannel Helpdesk & Shared Inbox\n\nManage customer conversations across multiple communication channels including website live chat, WhatsApp Business, Instagram Direct Messages, Facebook Messenger and email support.\n\nReview conversations, add internal notes, organize customers using tags and assign support requests to the appropriate team members.\n\nCustomer Support Analytics & Insights\n\nAnalyze your customer conversations to identify common questions, recurring complaints, customer feedback and knowledge gaps.\n\nGenerate customer support reports, review conversation quality and discover opportunities to improve your ecommerce customer experience.\n\nShopify Live Chat Installation\n\nGet step-by-step assistance with installing Chatway on your Shopify store, enabling your live chat widget and troubleshooting installation issues.\n\nVerify whether your chat widget is installed and receiving customer conversations.\n\nBuilt for Ecommerce Businesses\n\nDesigned for Shopify merchants, online store owners, ecommerce businesses, customer support teams, customer service representatives and sales teams.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nThis plugin works with Chatway conversations and does not directly access live Shopify orders, inventory, payments or shopping carts. It cannot cancel orders, process refunds or modify Shopify store data.\n\nShopify and Shop Pay are trademarks of Shopify Inc. Chatway is not affiliated with or endorsed by Shopify.",
         "developerName": "Chatway",
         "category": "Business & Operations",
         "capabilities": [
-          "Find unanswered pre-purchase questions",
-          "Group Shop Pay, discount and variant questions by blocker",
-          "Sort order, shipping and tracking questions",
-          "Draft replies that ask only for missing order details",
-          "Compare refund requests with your store policy",
-          "Check Chatway's installation on a Shopify store",
-          "Guide the Chatway app setup in Shopify",
-          "Triage unresolved store conversations",
-          "Summarize a customer's conversation history",
-          "Send approved replies, notes, tags and assignments"
+          "Manage Shopify live chat conversations",
+          "Review unresolved customer support tickets",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Review WhatsApp Business conversations",
+          "Manage Instagram customer messages",
+          "Review Facebook Messenger conversations",
+          "Manage customer email support",
+          "Summarize customer conversation history",
+          "Handle Shopify order and shipping inquiries",
+          "Review refund and return requests",
+          "Identify unanswered pre-purchase questions",
+          "Assist with discount code and Shop Pay inquiries",
+          "Search knowledge base articles and FAQs",
+          "Assign support conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues",
+          "Generate customer support reports",
+          "Install and troubleshoot Shopify live chat with guided instructions"
         ],
-        "websiteURL": "https://chatway.app",
+        "websiteURL": "https://chatway.app/integrations/shopify",
         "supportURL": "https://chatway.app/help/chatway-for-shopify",
         "privacyPolicyURL": "https://chatway.app/privacy-policy",
         "termsOfServiceURL": "https://chatway.app/terms-of-service",
         "defaultPrompt": [
-          "Find unanswered Shopify chats about Shop Pay, discounts or unavailable sizes. Group them by blocker and draft follow-ups.",
-          "Draft replies to everyone asking where their Shopify order is. Ask only for the details that are missing.",
-          "Is Chatway installed and working on my Shopify store?"
+          "Show me all unanswered customer support conversations from my Shopify store and draft personalized replies.",
+          "Find customers asking about orders, shipping delays or refunds and prepare responses based on our store policies.",
+          "Analyze my Shopify customer conversations from the last 7 days and identify the most common questions and complaints."
         ],
         "logo": "./assets/chatway-logo.png",
-        "composerIcon": "./assets/chatway-logo.png"
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
       },
       "review": {
         "test_cases": {
@@ -112,7 +133,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release of Shopify Support by Chatway. Includes three Shopify skills (store setup, order and shipping questions, pre-purchase follow-up) and Chatway's shared skills for triage, replies, customer context, routing, insights, channels and real-time events."
+        "release_notes": "First release of Shopify Live Chat by Chatway. Includes three Shopify skills (store setup, order and shipping questions, pre-purchase follow-up) and Chatway's shared skills for triage, replies, customer context, routing, insights, channels and real-time events."
       }
     }
   }

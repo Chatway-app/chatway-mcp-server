@@ -72,7 +72,8 @@ CHECKS='
   } | to_entries | map(select(.value != true) | .key) | join(", ")'
 INVALID="$(jq -r "$CHECKS" "$PLUGIN/plugin.json")" || fail "plugin.json can't be checked"
 [ -z "$INVALID" ] || fail "plugin.json has missing or invalid fields: $INVALID"
-jq -e '(.mcpServers | keys) == ["chatway"] and .mcpServers.chatway.type == "streamable-http" and .mcpServers.chatway.url == "https://mcp.chatway.app/mcp"' \
+# OpenAI needs a different MCP URL for each plugin; the backend serves the same server on /mcp/<platform>.
+jq -e --arg url "https://mcp.chatway.app/mcp/$PLATFORM" '(.mcpServers | keys) == ["chatway"] and .mcpServers.chatway.type == "streamable-http" and .mcpServers.chatway.url == $url' \
   "$PLUGIN/mcp.json" > /dev/null || fail "mcp.json is missing the production endpoint"
 
 for key in logo composerIcon; do
