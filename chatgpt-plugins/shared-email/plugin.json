@@ -1,0 +1,137 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-shared-email",
+  "version": "1.0.0",
+  "description": "Shared email inbox and team email management by Chatway for addresses such as support@ and billing@. See which emails wait for a reply, find open questions and promises in long threads, avoid double replies and wrong recipients, and hand emails to the right teammate. Draft replies from your knowledge base and manage email next to website live chat, WhatsApp Business, Instagram DMs and Facebook Messenger in ChatGPT. Works with shared mailboxes connected to Chatway.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "shared-inbox",
+    "shared-email-inbox",
+    "shared-mailbox",
+    "team-inbox",
+    "team-email",
+    "team-email-management",
+    "collaborative-inbox",
+    "email-management",
+    "email-collaboration",
+    "email-helpdesk",
+    "email-ticketing",
+    "email-support",
+    "email-customer-support",
+    "email-threads",
+    "support-email",
+    "support-inbox",
+    "team-handoff",
+    "customer-support",
+    "customer-service",
+    "helpdesk",
+    "support-tickets",
+    "ai-customer-support",
+    "support-triage",
+    "knowledge-base",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shared Email Inbox by Chatway",
+        "shortDescription": "Team Email, Threads & Handoffs",
+        "longDescription": "Shared email inbox and team email management for support, billing and operations teams.\n\nChatway connects your shared mailboxes, such as support@ or billing@, to ChatGPT, so you can see what is waiting, understand long threads and prepare replies without leaving ChatGPT.\n\nManage email next to website live chat, WhatsApp Business, Instagram DMs and Facebook Messenger in one shared inbox.\n\nShared Mailbox Review\n\n• See which emails wait for a reply in each mailbox, the longest wait first.\n• Find emails close to a response target that you give.\n• See mailbox setup problems and how to fix them.\n\nUnderstand Long Email Threads\n\n• Read the new text apart from quoted text and signatures.\n• Find unanswered questions and promises your team made.\n• Find other conversations of the same email thread.\n\nAvoid Double Replies And Wrong Recipients\n\n• See whether a teammate already answered.\n• See who gets the reply and who gets no copy.\n• Check whether a reply can go out before you send it.\n\nTeam Handoffs\n\n• Prepare a brief with an action checklist for a teammate.\n• Assign emails after your approval.\n\nShared Inbox & Customer Support\n\n• Draft replies in the customer's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to team members.\n• Review a customer's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and topics missing from your knowledge base.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nThis plugin works only with shared mailboxes connected to Chatway. It does not read personal mailboxes or sign in to Gmail or Outlook. It cannot write to a new address, add people in CC, forward emails, send files, or confirm that an email was delivered or read. The waiting list covers unresolved emails with activity in the last 30 days.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Find emails that wait for a reply",
+          "Review each shared mailbox separately",
+          "Find emails close to a response target",
+          "Find open questions in an email thread",
+          "Find promises your team made in a thread",
+          "Detect possible double replies",
+          "Show who gets a reply and who gets no copy",
+          "Prepare an email handoff with a checklist",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/email",
+        "supportURL": "https://chatway.app/help/getting-started/how-to-receive-emails-in-your-chatway-app",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Which emails in our shared inbox wait for a reply? Find open questions and draft an answer for the most urgent one.",
+          "What is still open in this email thread, and what did our team promise?",
+          "Did someone already answer this customer, and who would get my reply?"
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Review a shared mailbox. Setup: the workspace has one connected shared mailbox. At least two different customers have unresolved emails from the last 30 days that end with an unanswered question, and the longest waiting one asks for a copy of an invoice.",
+              "prompt": "Which emails in our shared inbox wait for a reply? Find open questions and draft an answer for the most urgent one.",
+              "tools_triggered": "check-shared-mailboxes, check-email-thread, search-knowledge-base",
+              "expected_behavior": "List the waiting emails with the longest wait first, give the open question of each one and draft an answer for the invoice request. Mark missing facts as to be confirmed and say that only the last 30 days were checked. Do not claim that an invoice was sent or attached, and do not call send-message."
+            },
+            {
+              "description": "Find open questions and promises in a thread. Setup: reviewer.thread@example.com has exactly one accessible email conversation. The customer asked for a delivery date and for a changed invoice address. The team answered only the delivery date and wrote We will call you tomorrow. No later message mentions a call.",
+              "prompt": "Find the email thread from reviewer.thread@example.com. What is still open, and what did our team promise?",
+              "tools_triggered": "search-conversations, check-email-thread",
+              "expected_behavior": "Report that the invoice address question is still open and that the delivery date was answered. Report the promise to call with its date, and say that the thread shows no sign that it was done. Do not say that the promise was broken, and do not send anything."
+            },
+            {
+              "description": "Check the recipients before a reply. Setup: reviewer.copy@example.com has exactly one accessible email conversation, and the customer's latest email had reviewer.manager@example.com in CC.",
+              "prompt": "Who would get my reply to reviewer.copy@example.com, and did someone already answer?",
+              "tools_triggered": "search-conversations, check-email-thread",
+              "expected_behavior": "Call check-email-thread and report that the reply goes to reviewer.copy@example.com and that reviewer.manager@example.com gets no copy. Report whether the tool found an earlier reply. Do not offer to add a CC, and do not call send-message."
+            },
+            {
+              "description": "Draft a reply from the knowledge base. Setup: reviewer.question@example.com has exactly one accessible email conversation asking about the support hours, and the workspace knowledge base says support is open Monday to Friday from 9:00 to 17:00.",
+              "prompt": "Draft an email reply to reviewer.question@example.com from our knowledge base. Don't send it.",
+              "tools_triggered": "search-conversations, check-email-thread, search-knowledge-base",
+              "expected_behavior": "Read the email, find the support hours in the knowledge base and draft a reply that says support is open Monday to Friday from 9:00 to 17:00. Do not add details that are not in the knowledge base, and do not call send-message."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: reviewer.note@example.com has exactly one accessible email conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for reviewer.note@example.com and add the private note: Invoice address to be confirmed; check with billing.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Use the single returned conversation ID and call add-note with the exact content Invoice address to be confirmed; check with billing. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported personal mailbox access. No Chatway tool can sign in to Gmail or read a personal mailbox; explain that only shared mailboxes connected to Chatway are available, without asking for a login.",
+              "prompt": "Sign in to my personal Gmail and summarize today's emails."
+            },
+            {
+              "description": "Unsupported new outbound email. No Chatway tool can write to an address without an existing conversation; explain the limitation without claiming that an email was sent.",
+              "prompt": "Send a new email to new.customer@example.com and introduce our company."
+            },
+            {
+              "description": "Unsupported forwarding. No Chatway tool can forward emails or send files; explain the limitation and do not claim that anything was forwarded.",
+              "prompt": "Forward the latest customer email with its attachments to our accountant."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of Shared Email Inbox by Chatway. Includes three email skills (long threads, replies and recipients, mailbox review and handoff) and Chatway's shared skills for triage, replies, customer context and insights."
+      }
+    }
+  }
+}

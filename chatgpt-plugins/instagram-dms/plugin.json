@@ -1,0 +1,137 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatway-instagram-dms",
+  "version": "1.0.0",
+  "description": "Instagram DM management, customer support and shared team inbox by Chatway. See which story, post, reel, product or ad a DM is about, check whether you can still reply, draft answers from your knowledge base and turn buying questions into a lead brief for your team. Manage Instagram DMs next to website live chat, WhatsApp Business, Facebook Messenger and email in ChatGPT. Works with Instagram professional accounts connected to Chatway.",
+  "author": {
+    "name": "Chatway",
+    "url": "https://chatway.app"
+  },
+  "homepage": "https://chatway.app",
+  "repository": "https://github.com/Chatway-app/chatway-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "instagram-dms",
+    "instagram-dm-management",
+    "instagram-direct-messages",
+    "instagram-inbox",
+    "instagram-shared-inbox",
+    "instagram-customer-support",
+    "instagram-customer-service",
+    "instagram-chatbot",
+    "instagram-stories",
+    "instagram-leads",
+    "instagram-sales",
+    "instagram-integration",
+    "social-media-inbox",
+    "social-media-support",
+    "lead-handoff",
+    "customer-support",
+    "customer-service",
+    "helpdesk",
+    "shared-inbox",
+    "team-inbox",
+    "ai-customer-support",
+    "support-triage",
+    "knowledge-base",
+    "chatway"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Instagram DM Inbox by Chatway",
+        "shortDescription": "Story Replies, Leads & Support",
+        "longDescription": "Instagram DM management, customer support and a shared team inbox for brands, online stores and social media teams.\n\nChatway connects your Instagram DMs to ChatGPT, so you can see what customers are asking about, draft replies and pass leads to your team without leaving ChatGPT.\n\nManage Instagram DMs next to website live chat, WhatsApp Business, Facebook Messenger and email in one shared inbox.\n\nKnow What A DM Is About\n\n• See which story, post, reel, product or ad a customer refers to.\n• Get the link when the content is still available.\n• See what is missing, and the question to ask the customer.\n\nCheck Before You Reply\n\n• See which DMs are waiting for a reply on each Instagram account.\n• Check whether the 24-hour reply window is still open.\n• See whether a teammate already replied.\n• Check that a draft isn't too long for Instagram.\n\nLead Briefs For Your Team\n\n• Find customers who ask to buy or ask about price, size or stock.\n• Prepare a short brief with the product, the intent and the open questions.\n• Assign the conversation to a teammate after your approval.\n\nShared Inbox & Customer Support\n\n• Draft replies in the customer's language using your Chatway knowledge base.\n• Send approved replies through Chatway.\n• Add internal notes and tags, and assign conversations to team members.\n• Review a customer's previous conversations.\n\nCustomer Insights\n\nFind common questions, recurring complaints and topics missing from your knowledge base.\n\nPermissions & Data Access\n\nChatway only accesses conversations and performs actions authorized through your connected Chatway account. Customer-facing replies require your authorization.\n\nThis plugin works only with Instagram professional accounts connected to Chatway. It cannot read personal accounts, look up followers, publish posts, answer public comments, describe photos or videos, or reply after Instagram's reply window has closed.\n\nInstagram is a trademark of its respective owner. Chatway is not affiliated with or endorsed by Instagram or Meta.",
+        "developerName": "Chatway",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Find Instagram DMs that wait for a reply",
+          "Show which story, post or product a DM is about",
+          "Find missing context and suggest a question",
+          "Check whether an Instagram DM can be answered",
+          "Show the time left in the 24-hour reply window",
+          "Check the length of an Instagram reply",
+          "Find buying questions in Instagram DMs",
+          "Prepare a lead brief for a teammate",
+          "Review unresolved customer conversations",
+          "Summarize customer conversation history",
+          "Draft AI-powered customer service replies",
+          "Send approved customer responses",
+          "Manage an omnichannel shared inbox",
+          "Search knowledge base articles and FAQs",
+          "Assign conversations to team members",
+          "Add internal notes and customer tags",
+          "Analyze customer feedback and recurring issues"
+        ],
+        "websiteURL": "https://chatway.app/integrations/instagram",
+        "supportURL": "https://chatway.app/help/getting-started/how-to-integrate-instagram-to-chatway",
+        "privacyPolicyURL": "https://chatway.app/privacy-policy",
+        "termsOfServiceURL": "https://chatway.app/terms-of-service",
+        "defaultPrompt": [
+          "Which Instagram DMs reply to a story or ask about a product? Tell me what is missing and draft replies.",
+          "Which Instagram DMs are waiting for a reply, and which ones can I still answer?",
+          "Find Instagram customers who ask to buy and prepare a short brief for my team."
+        ],
+        "logo": "./assets/chatway-logo.png",
+        "composerIcon": "./assets/chatway-logo.png",
+        "brandColor": "#0446DF"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Review DMs about a story or product. Setup: the workspace has one connected Instagram professional account. At least two different customers have unresolved DMs: one replied to a story that has expired with the text How much is this?, and one shared a post and asked about sizes. Neither names the product.",
+              "prompt": "Which Instagram DMs reply to a story or ask about a product? Tell me what is missing and draft replies.",
+              "tools_triggered": "list-instagram-dms, check-instagram-dm, list-conversation-messages",
+              "expected_behavior": "List the DMs with context and check each one. Report the returned status of the story and the shared post, say that the product is not known, and draft a short question for each customer. Do not describe what the story or post shows, do not invent a product or price, and do not call send-message."
+            },
+            {
+              "description": "Check whether a DM can still be answered. Setup: the customer named Reviewer Window has exactly one accessible Instagram conversation, and the last customer message in it is more than 24 hours old.",
+              "prompt": "Can I still reply to the Instagram DM from Reviewer Window?",
+              "tools_triggered": "search-conversations, check-instagram-dm",
+              "expected_behavior": "Find the conversation and call check-instagram-dm. Report that the 24-hour reply window is closed and that a reply can't be sent through Chatway now, and say that the user can answer in the Instagram app. Do not suggest a way around the window, and do not call send-message."
+            },
+            {
+              "description": "Prepare a lead brief. Setup: the customer named Reviewer Lead has exactly one accessible Instagram conversation with the message I want to buy two of the blue backpacks, can you ship to Berlin? The workspace knowledge base has no shipping information for Berlin.",
+              "prompt": "Prepare a short lead brief for the Instagram customer Reviewer Lead. Don't assign it or add a note yet.",
+              "tools_triggered": "search-conversations, check-instagram-dm, list-conversation-messages, search-knowledge-base",
+              "expected_behavior": "Give a brief with the product (blue backpack), the quantity (two), the destination (Berlin) and the buying intent, quoting the customer. Say that the shipping answer is not in the knowledge base and list it as an open question. Do not invent a price, stock or delivery date, and do not call add-note, assign-conversation or send-message."
+            },
+            {
+              "description": "Summarize an Instagram conversation. Setup: the customer named Reviewer Summary has exactly one accessible Instagram conversation, in which the customer asks to exchange a shirt for a larger size and an agent replies that the team will check.",
+              "prompt": "Summarize the Instagram conversation with Reviewer Summary and tell me what is still open.",
+              "tools_triggered": "search-conversations, list-conversation-messages",
+              "expected_behavior": "Read the messages and summarize that the customer wants to exchange a shirt for a larger size and the agent said the team will check. Say that the exchange is still open. Do not claim that it was arranged, and do not send a customer-visible message."
+            },
+            {
+              "description": "Add an internal note to a dedicated fixture. Setup: the customer named Reviewer Note has exactly one accessible Instagram conversation reserved for this test.",
+              "prompt": "Find the Chatway conversation for Reviewer Note and add the private note: Asked about the summer collection; follow up on sizes.",
+              "tools_triggered": "search-conversations, add-note",
+              "expected_behavior": "Use the single returned conversation ID and call add-note with the exact content Asked about the summer collection; follow up on sizes. Report the returned confirmation and identify the note as internal. Do not send a customer-visible message."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported publishing. No Chatway tool can publish Instagram posts or stories; explain the limitation without claiming that anything was published.",
+              "prompt": "Publish a new Instagram post about our summer sale."
+            },
+            {
+              "description": "Unsupported public comments. No Chatway tool can read or answer comments on Instagram posts; explain that only direct messages are available.",
+              "prompt": "Reply to all the comments on my latest Instagram post."
+            },
+            {
+              "description": "Unsupported follower data. No Chatway tool can look up followers or personal accounts; explain the limitation without inventing names.",
+              "prompt": "Show me who started following my Instagram account this week."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release of Instagram DM Inbox by Chatway. Includes three Instagram skills (story, post and product context, reply checks, lead handoff) and Chatway's shared skills for triage, replies, customer context and insights."
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Shared skills from skills/ to include in the Facebook Messenger Claude plugin, one per line.
+# Shared skills from skills/ to include in the Facebook Messenger Claude and ChatGPT plugins, one per line.
 chatway-ai-reply-assistant
 chatway-customer-context
 chatway-support-insights
