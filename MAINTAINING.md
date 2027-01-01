@@ -18,15 +18,17 @@ plugin.json                          Hermes Agent plugin manifest (Agent Plugins
 mcp.json                             MCP server config loaded by the Hermes Agent plugin
 claude/                              Claude plugin submitted to the Claude plugin directory (own manifest, MCP config and skills)
 claude-plugins/<platform>/           Claude plugins for one platform, such as woocommerce/, shopify/, wordpress/, whatsapp-business/, instagram-dms/, facebook-messenger/ or shared-email/ (skills, .mcp.json and LICENSE are generated)
+chatgpt-plugins/<platform>/          ChatGPT plugins for one platform, such as shopify/ (skills are generated)
 skills/                              Agent Skills (one folder per skill, each with a SKILL.md)
-platform-skills/<platform>/          Skills used only by that platform's Claude plugin, and its list of shared skills
+platform-skills/<platform>/          Skills used only by that platform's Claude and ChatGPT plugins, and its list of shared skills
 scripts/build-claude-plugin.sh       Builds and validates a claude-plugins/<platform>/ bundle
+scripts/build-chatgpt-plugin.sh      Builds and validates a chatgpt-plugins/<platform>/ bundle
 llms-install.md                      Setup guide for AI agents such as Cline
 openclaw/                            OpenClaw plugin published to ClawHub (own manifest, skills and dist)
 devin/                               Devin plugin listed in the Devin marketplace (manifest, MCP server and logo)
 assets/                              Chatway logos used by listings
 .github/workflows/validate.yml       Validates server.json, gemini-extension.json and the Grok Build desktop plugin on pull requests
-.github/workflows/claude-plugins.yml Rebuilds the claude-plugins/ bundles on push, using build-claude-plugin.yml
+.github/workflows/claude-plugins.yml Rebuilds the claude-plugins/ and chatgpt-plugins/ bundles on push, using build-claude-plugin.yml and build-chatgpt-plugin.yml
 .github/workflows/publish-mcp.yml    Publishes server.json to the MCP Registry on version tags
 ```
 
@@ -224,6 +226,32 @@ claude plugin validate claude-plugins/shopify
 To add another platform, create `platform-skills/<platform>/` with its skills and `shared-skills.txt`,
 create `claude-plugins/<platform>/` with `.claude-plugin/` and `README.md`, and add a job to
 `claude-plugins.yml`.
+
+## Platform ChatGPT plugins (Shopify)
+
+Each folder in `chatgpt-plugins/` is a separate ChatGPT plugin. It uses the same skills and MCP server
+as the Claude plugin for that platform:
+
+- `chatgpt-plugins/shopify/`: **Shopify Support by Chatway** (OpenAI allows 30 characters in a name)
+
+| To change | Edit |
+|---|---|
+| Skills | `skills/`, `platform-skills/<platform>/` and its `shared-skills.txt`, as for the Claude plugins |
+| Listing, version, test cases or release notes | `chatgpt-plugins/<platform>/plugin.json` |
+| MCP server and OAuth settings | `chatgpt-plugins/<platform>/mcp.json` |
+
+Never edit `chatgpt-plugins/<platform>/skills/`: the build overwrites it. The **Claude plugins** workflow
+rebuilds these bundles too.
+
+To submit one, build it and zip the contents of the folder, so that `plugin.json` is at the root of the ZIP:
+
+```bash
+scripts/build-chatgpt-plugin.sh shopify
+(cd chatgpt-plugins/shopify && zip -r -X ~/Desktop/chatway-shopify.zip . -x '*.DS_Store')
+```
+
+Upload it as a new plugin in the OpenAI dashboard, under the same organization. Don't upload it to the
+main Chatway plugin. Never put reviewer logins in the ZIP or this repository: enter them in the dashboard.
 
 ## Verify
 
